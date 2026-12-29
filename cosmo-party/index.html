@@ -1038,8 +1038,8 @@ var RAW = [
 ["Show Me The Thumka","Sunidhi Chauhan, Shashwat Singh","hindi","dance,party,wedding",2023,237,42,"Dkpv6lrZKKY",5,4],
 ["Gujju Pataka","Meet Bros, Javed Ali, Nikhita Gandhi","hindi","dance,party,wedding",2023,268,42,"Pm_JL0FzURI",5,3],
 ["Sun Sajni","Meet Bros, Parampara Tandon, Piyush Mehroliyaa","hindi","dance,party,wedding",2023,267,42,"DmsarGOD-o4",5,4],
-["Udd Jaa Kaale Kaava","Udit Narayan, Alka Yagnik","hindi","dance,party,wedding",2023,298,46,"C_ZMF2mBAFM",4,5],
-["Main Nikla Gaddi Leke","Udit Narayan, Aditya Narayan","hindi","dance,party,drive,wedding",2023,337,44,"IVVoZkHMXYs",5,4],
+["Udd Jaa Kaale Kaava","Udit Narayan, Alka Yagnik","hindi","romantic,chill,wedding",2001,298,46,"C_ZMF2mBAFM",2,5],
+["Main Nikla Gaddi Leke","Udit Narayan, Aditya Narayan","hindi","dance,party,drive,wedding",2001,337,44,"IVVoZkHMXYs",5,4],
 ["Tauba Tauba","Karan Aujla","hindi","dance,party",2024,218,40,"BBrQWOuE_pg",5,5],
 ["Aayi Nai","Pawan Singh, Simran Choudhary, Divya Kumar, Sachin-Jigar","hindi","dance,party,wedding",2024,182,42,"Fczl4UIOJ04",5,5],
 ["Naina","Diljit Dosanjh, Badshah","hindi","dance,party",2024,173,40,"3u6lLWGjFLY",4,4],
@@ -3665,7 +3665,7 @@ var RAW = [
 ["Kisi Ki Muskurahaton Pe Ho Nisar","Mukesh","retro","romantic,chill,drive",1975,249,52,"69pPYkGiEAQ",3,5],
 ["Kisi Disco Mein Jaaye","Various Artists","retro","dance,party",1995,335,42,"J7xP4m5mpN4",5,5],
 ["Mohabbat Ki Nahi Jati","Udit Narayan","retro","dance,party",1995,337,42,"ttm2ZJ7wHTU",5,5],
-["Ooh La La Tu Hai Meri Fantasy Full Song","Various Artists","retro","dance,party",1982,235,42,"Yg-qlKb4X7U",5,5],
+["Ooh La La Tu Hai Meri Fantasy Full Song","Various Artists","hindi","dance,party",2011,235,42,"Yg-qlKb4X7U",5,5],
 ["Zindagi Ban Gaye Ho Tum","Udit Narayan, Alka Yagnik","retro","romantic,chill",1995,338,52,"yKWnCagRWbA",3,5],
 ["O Mere Dil Ke Chain","Kishore Kumar","retro","romantic,chill",1975,297,52,"5eyflIV8pzM",3,5],
 ["Mehbooba Oh Mehbooba","RD Burman","retro","romantic,chill",1975,225,52,"Nl9-rpuwp3E",2,4],
@@ -3844,9 +3844,9 @@ var RAW = [
 ["Chehre Pe Giri Zulfein","Mohammed Rafi","retro","romantic,chill",1975,295,52,"cKXnOQKEifI",2,1],
 ["Dil Lena Khel Hai-Zamaane Ko Dikhana Hai-R.D.BURMAN","Sujay Ghosh","retro","romantic,chill",1975,324,52,"Sqmg94WNgGY",2,1],
 ["Fever Its Love Fever - Love in Goa","Bappi Lahiri","retro","dance,party",1982,394,42,"f9JZU6ZvgdU",4,1],
-["Soni De Nakhre","Various Artists","retro","dance,party",1995,240,42,"AbPqLvaLN6w",5,4],
+["Soni De Nakhre","Various Artists","hindi","dance,party",2007,240,42,"AbPqLvaLN6w",5,4],
 ["Nagada Sang Dhol - 8K/4K Music Video","Shreya Ghoshal, Osman Mir","retro","dance,party",1982,276,42,"mGII1v0ex28",4,3],
-["Ooh La La","Shreya Ghoshal, Bappi Lahiri","retro","dance,party",1982,235,42,"EAQhXzD5jSY",4,2],
+["Ooh La La","Shreya Ghoshal, Bappi Lahiri","hindi","dance,party",2011,235,42,"EAQhXzD5jSY",4,2],
 ["Na Tum Hamen Jaano","Hemant Kumar","retro","romantic,chill",1975,217,52,"VXbXqdOh8ow",2,2],
 ["Maza Pyaar Karne Mein","Kumar Sanu, King","retro","romantic,chill",1995,214,52,"YjecG9o9w4Y",2,3],
 ["Asha Bhosle - O Mere Sona Re","Asha Bhosle","retro","dance,party",1982,242,42,"aMUWjtHLTAw",4,1],
@@ -4124,7 +4124,6 @@ var VERIFIED={"Kala Chashma":[106, "8B", -4.2],
 "Show Me The Thumka":[122, "11B", -4.5],
 "Gujju Pataka":[137, "9B", -7.1],
 "Sun Sajni":[126, "10B", -5.8],
-"Udd Jaa Kaale Kaava":[140, "3B", -7.7],
 "Main Nikla Gaddi Leke":[145, "11A", -6.0],
 "Tauba Tauba":[95, "4B", -6.2],
 "Aayi Nai":[123, "12A", -5.4],
@@ -4163,7 +4162,7 @@ function normTitle(t){
     .replace(/\b(official|audio|video|song|full|lyrical|lyrics|hd|4k|feat|ft|with)\b/g," ")
     .replace(/\s+/g," ").trim();
 }
-var ENERGY_FIX={"jogi":4,"sakhiyaan":4,"brown rang":7,"aika dajiba":8,
+var ENERGY_FIX={"jogi":4,"sakhiyaan":4,"udd jaa kaale kaava":4,"brown rang":7,"aika dajiba":8,
   "lat lag gayee":9,"dope shope":8,"zingaat":9,"saturday saturday":8,"dum maro dum":6.5,"ilahi":6.5};
 /* Naam se slow lock — ye gaane slow hain, catalogue tag club/party/wedding
    kuch bhi kahe. Club/party/peak set me kabhi nahi ghusenge. */
@@ -4177,7 +4176,25 @@ var SLOW_LOCK=["kudmayi","jogi","sakhiyaan","dheere dheere","filhall","pachtaoge
 "manwa laage","gerua","janam janam","soch na sake","hasi","muskurane","galliyan",
 "banjaara","hamdard","kabhi jo baadal","din shagna da","angaaron","saiyaara",
 "titliaan","o maahi","ishq wala love","har kisi ko","be intehaan","satrangi re",
-"viah","perfect","all of me","thinking out loud"];
+"viah","perfect","all of me","thinking out loud",
+/* 2026-12-29 Udd Jaa Kaale Kaava sabak: purane romantic gaane catalogue me
+   dance/party tag + energy 8-9 bankar Club/peak me ghus rahe the. Ye naam
+   lock hain — energy 4, Club/Party-peak kabhi nahi, retro/romantic me rahenge.
+   Remix/remake version is lock se bahar hai (slowLockName pehle hi chhodta hai). */
+"udd jaa kaale kaava","sapne mein milti hai","dekha ek khwab","pal pal dil ke paas",
+"pal pal dil ke pas","neele neele ambar par","neele neele amber par","yeh shaam mastani",
+"in akhon ki masti","mohabbat ki nahi jati","pyaar ke jadoo","main tujhko bhaga laya",
+"mehboob sanam","dil kya kare","tere jaisa yaar kahan","dilbar mere","chala jata hoon",
+"tu tu hai wahi","yeh ratein yeh mausam","aao huzoor tumko","raat akeli hai",
+"yeh hai reshmi zulfon","afsana pyar ka","idhar chala main udhar chala","chura liya hai",
+"o mere sona re","dil jane jigar","babul","tiger shroff",
+"ullam paadum","teree chunree","aaj sajeya","dhin dhin","mera sona sajan",
+/* naye slow gaane jo bulk tag se party-peak me aa rahe the */
+"sahiba","naino ne baandhi","aavan jaavan","chaleya","manike","lyrical",
+"talking to the moon","photograph","supermarket flowers","count on me","happier",
+"when the party s over","birds of a feather","sailor song","what was i made for",
+"lovely","easy on me","wildflower","another love","beautiful things","snowman",
+"earned it","call out my name"];
 function slowLockName(title){
   if(/remix|mashup|dance mix|dj mix/i.test(title))return false; /* tez version alag hai */
   var n=normTitle(title);
@@ -4278,18 +4295,96 @@ function effEnergy10(s){
 }
 function isPeakSong(s){var e=effEnergy10(s);return !s.locked&&e!=null&&e>=7;}
 function isFloorSong(s){var e=effEnergy10(s);return !s.locked&&e!=null&&e>=6;}
-/* Club = sirf sabse mast energetic gaane: energy 8+ wale item song, DJ remix,
-   Punjabi party anthem, Bollywood club banger (Lat Lag Gayee, Dope Shope,
-   Saki Saki, Saturday Saturday, Zingaat type). Halka dance gaana energy 6-7
-   Club me nahi aayega, woh Party me rahega. Kids/sad/devotional club nahi. */
+/* Club = sirf haath se chuni hui banger list (2026-12-29, Udd Jaa Kaale Kaava
+   sabak). Pehle Club energy 8+ se banta tha aur catalogue ke galat tag/energy
+   ki wajah se purane romantic gaane (Udd Jaa Kaale Kaava, Sapne Mein Milti Hai,
+   Pal Pal Dil Ke Paas) energy 8-9 bankar Club me baj rahe the. Ab tag ya
+   energy andaaz se koi gaana Club me nahi ghusega — sirf ye jaane-pehchane
+   club/item/party anthem. 2000 se pehle ka original Club me nahi hai; purane
+   gaane ka naya remake/remix hi hai (Tamma Tamma Again, Cheez Badi, Aankh
+   Marey, Ek Do Teen Remake, Husn Hai Suhana Remake). Halke dance gaane
+   (Nashe Si Chadh Gayi, Ghungroo, Shape of You, Lehenga) Party me rahenge. */
+var CLUB_BANGERS=[
+/* Hindi / Bollywood club anthem */
+"Kala Chashma","Kar Gayi Chull","London Thumakda","Badtameez Dil","Balam Pichkari",
+"Chittiyaan Kalaiyaan","Desi Girl","Jhoome Jo Pathaan","What Jhumka","Aaj Ki Raat",
+"Dilbar","Abhi Toh Party Shuru Hui Hai","Bom Diggy Diggy","Chammak Challo",
+"Saturday Saturday","DJ Waley Babu","Morni Banke","Kamariya","O Saki Saki","Saki Saki",
+"Garmi","Jai Jai Shivshankar","Baby Doll","Dhoom Machale","Kajra Re","Beedi",
+"Mauja Hi Mauja","Nagada Nagada","Twist","Aahun Aahun","Munni Badnaam Hui",
+"Sheila Ki Jawani","Ainvayi Ainvayi","Chikni Chameli","Halkat Jawani","Fevicol Se",
+"Second Hand Jawani","Tum Hi Ho Bandhu","The Disco Song","1 2 3 4 Get on the Dance Floor",
+"Party All Night","Blue Eyes","Char Bottle Vodka","Tune Maari Entriyaan","Jumme Ki Raat",
+"Yaar Na Miley","Yaar Naa Miley","Malhari","Beat Pe Booty","The Humma Song",
+"Tamma Tamma Again","Badri Ki Dulhania","Sweety Tera Drama","Coca Cola","Dance Ka Bhoot",
+"Thumkeshwari","Current Laga Re","Bijli","Show Me The Thumka","Gujju Pataka","Sun Sajni",
+"Tauba Tauba","Aayi Nai","Choli Ke Peeche","Kissik","Sunny Sunny","Desi Kalakaar",
+"Love Dose","Issey Kehte Hain Hip Hop","Aata Majhi Satakli","Breakup Party",
+"Laila Main Laila","Makhna","Afghan Jalebi","Oh Ho Ho Ho","It's the Time to Disco",
+"Soni De Nakhre","Jai Ho","Jhak Maar Ke","Pandeyjee Seeti","Sauda Khara Khara",
+"Kudi Nu Nachne De","Anarkali Disco Chali","Allah Duhai Hai","Subha Hone Na De",
+"Aye Ganpat","Ganpat","Character Dheela","Dil Chori","Paisa Paisa","Daaru Desi",
+"Desi Boyz","Gal Mitthi Mitthi","Billo Rani","Lagdi Lahore Di","Dil Mein Baji Guitar",
+"Poster Lagwa Do","Tu Mera Hero","Naagin","Criminal","Mummy Nu Pasand","Golmaal",
+"Dilliwaali Girlfriend","Hauli Hauli","Lat Lag Gayee","Hud Hud Dabangg","She Move It Like",
+"Cheez Badi","Jhoom Barabar Jhoom","Dard-E-Disco","Husn Hai Suhana Remake",
+"Haseeno Ka Deewana","Allah Maaf Kare","Aankh Marey","Party On My Mind","Muqabla",
+"Naah Goriye","Boss","Ek Do Teen Remake","Ooh La La","The Breakup Song","Deewangi Deewangi",
+"Make Some Noise For The Desi Boyz","Chinta Ta Ta Chita Chita","Lungi Dance","Dhinka Chika",
+"Selfie Le Le Re","Aa Rela Hai Apun","Aa Re Pritam Pyaare","Mera Naam Mary","Nadiyon Paar",
+"Psycho Saiyaan","Besharmi Ki Height","Bhool Bhulaiyaa 2","Taras","Mere Mehboob",
+"Raid 2 Nasha",
+/* Punjabi club anthem */
+"Illegal Weapon","High Heels","Brown Rang","Dope Shope","Angreji Beat","Get Up Jawani",
+"Dubai Wale Shaikh","Peg Sheg","One Bottle Down","Proper Patola","Move Your Lakk",
+"Lamberghini","Patola","Birthday Bash","Swag Mera Desi","5 Taara",
+/* English club anthem */
+"Uptown Funk","Despacito","Blinding Lights","Wake Me Up","Alone","Titanium",
+"Party Rock Anthem","Lean On","Give Me Everything","TiK ToK","Bartender ft. Akon",
+"Hips Don't Lie","Bailando","Rain Over Me","She Wolf","Physical","Don't Start Now","Into You",
+/* Tamil / Telugu */
+"Arabic Kuthu","Vaathi Coming","Rowdy Baby","Aaluma Doluma",
+"Oo Antava","Ramuloo Ramulaa","Naatu Naatu",
+/* Marathi */
+"Zingaat","Apsara Aali","Ye Go Ye Ye Maina","Gulabi Sadi","Majhya Baapachya","Lagnalu",
+"Bai Ga","Aika Dajiba","Kolhapur Se Aayi Hu","Navrai Majhi","Kunya Gaavcha","Natrang Ubha",
+"Zhak Marli Bayko","Shaky Shaky","Hi Poli Sajuk Tupatli","Rani Majhya Malyamandi","Kombdi Palali",
+/* Kannada / Malayalam / Gujarati */
+"Karabuu","Illuminati","Chogada","Sanedo"];
+var CLUB_NORMS=CLUB_BANGERS.map(function(t){return normTitle(t);});
+function isClubBanger(s){
+  var n=normTitle(s.title);
+  for(var i=0;i<CLUB_NORMS.length;i++){
+    var e=CLUB_NORMS[i];
+    if(n===e)return true;
+    if(n.indexOf(e+" ")===0){
+      /* "Kar Gayi Chull - Kapoor & Sons", "Munni Badnaam Hui Remix" type variant
+         chalega, par ek-shabd wale naam ke peeche kuch aur ho to nahi
+         ("Alone" banger hai, "Alone Again" slow hai). */
+      var rest=n.slice(e.length+1);
+      if(e.indexOf(" ")>=0||/remix|mashup|dj mix|version|remake/.test(rest))return true;
+    }
+  }
+  return false;
+}
+/* Purane romantic gaane: Udit/Alka/Kumar Sanu/Anuradha/Lata/Asha ke romantic
+   gaane aur 2000 se pehle ke romantic-tag wale gaane Club/Party-peak me nahi
+   aayenge, retro/romantic me rahenge. Remix/remake aur banger list wale
+   (Cheez Badi, Aankh Marey) isse bahar hain. */
+var OLD_ROMANTIC_ARTISTS=/udit narayan|alka yagnik|kumar sanu|anuradha paudwal|lata mangeshkar|asha bhosle/i;
+function isOldRomantic(s){
+  if(/remix|mashup|remake|dj mix/i.test(s.title))return false;
+  if(isClubBanger(s))return false;
+  if(s.kinds.indexOf("romantic")<0)return false;
+  return (s.year>0&&s.year<2000)||OLD_ROMANTIC_ARTISTS.test(s.artist);
+}
 function isClubSong(s){
   var e=effEnergy10(s);
-  return !s.locked&&!s.slowName&&e!=null&&e>=8
-    &&(s.kinds.indexOf("club")>=0||s.kinds.indexOf("party")>=0)
-    &&s.kinds.indexOf("kids")<0&&s.kinds.indexOf("sad")<0&&s.kinds.indexOf("devotional")<0;
+  return !s.locked&&!s.slowName&&e!=null&&e>=7&&isClubBanger(s)
+    &&s.kinds.indexOf("sad")<0&&s.kinds.indexOf("devotional")<0;
 }
-/* Kind membership: Club energy 8+ se tay hota hai, Party me halke dance
-   gaane bhi aate hain, baaki kind apne tag se. */
+/* Kind membership: Club haath se chuni banger list se tay hota hai, Party me
+   halke dance gaane bhi aate hain, baaki kind apne tag se. */
 function hasKind(s,k){
   if(k==="club")return isClubSong(s);
   if(k==="party")return s.kinds.indexOf("party")>=0
@@ -4528,15 +4623,19 @@ function selectionPool(){
   var pool=SONGS.filter(function(s){
     if(wantLangs&&wantLangs.indexOf(s.lang)<0)return false;
     if(state.kinds.length&&!state.kinds.some(function(k){return hasKind(s,k);}))return false;
-    if(state.kinds.length&&s.kinds.indexOf("kids")>=0&&state.kinds.indexOf("kids")<0)return false;
+    /* Lungi Dance jaise banger par kids tag hai — Club select ho to woh chalega */
+    if(state.kinds.length&&s.kinds.indexOf("kids")>=0&&state.kinds.indexOf("kids")<0&&!(clubKindSel&&isClubSong(s)))return false;
     if(state.kinds.length&&s.kinds.indexOf("sad")>=0&&state.kinds.indexOf("sad")<0)return false;
     if(clubPartySel&&s.weddingOnly)return false; /* wedding-only slow gaana club/party pool me nahi */
     var e=effEnergy10(s);
     if(clubKindSel){
-      if(!isClubSong(s))return false; /* Club me sirf energy 8+ banger */
+      if(!isClubSong(s))return false; /* Club me sirf haath se chuni banger list */
     }else if(floorKind||wantPeak){
       if(s.locked||s.slowName)return false;
-      if(wantPeak||state.stage==="peak"){if(!isPeakSong(s))return false;}
+      if(wantPeak||state.stage==="peak"){
+        if(!isPeakSong(s))return false;
+        if(isOldRomantic(s))return false; /* 90s romantic Party-peak me nahi */
+      }
       else if(!isFloorSong(s))return false;
     }
     if(state.stage==="warming"&&!floorKind&&!slowKind){
@@ -4563,14 +4662,17 @@ function auditSet(set,info){
     var s=set[i];
     if(wantLangs&&wantLangs.indexOf(s.lang)<0)return false;
     if(state.kinds.length&&!state.kinds.some(function(k){return hasKind(s,k);}))return false;
-    if(state.kinds.length&&s.kinds.indexOf("kids")>=0&&state.kinds.indexOf("kids")<0)return false;
+    if(state.kinds.length&&s.kinds.indexOf("kids")>=0&&state.kinds.indexOf("kids")<0&&!(info.clubKindSel&&isClubSong(s)))return false;
     if(state.kinds.length&&s.kinds.indexOf("sad")>=0&&state.kinds.indexOf("sad")<0)return false;
     if(info.clubPartySel&&s.weddingOnly)return false;
     if(info.clubKindSel){
-      if(!isClubSong(s))return false; /* Club audit: halka gaana fail */
+      if(!isClubSong(s))return false; /* Club audit: banger list ke bahar ka gaana fail */
     }else if(info.floorKind||info.wantPeak){
       if(s.locked||s.slowName)return false; /* naam wali slow lock list audit me bhi */
-      if(info.wantPeak||state.stage==="peak"){if(!isPeakSong(s))return false;}
+      if(info.wantPeak||state.stage==="peak"){
+        if(!isPeakSong(s))return false;
+        if(isOldRomantic(s))return false; /* 90s romantic Party-peak audit me bhi fail */
+      }
       else if(!isFloorSong(s))return false;
     }
   }
@@ -4607,11 +4709,14 @@ function generateSet(){
       if(lead!=="Various Artists"&&(usedArtist[lead]||0)>=3&&picked.length<wantCount-6)continue;
       usedArtist[lead]=(usedArtist[lead]||0)+1;picked.push(s);
     }
-    /* era mix: club/party set me purane (<2000) aur naye (>=2010) dono —
-       sirf pool ke andar se, selection rule tode bina */
+    /* era mix: party set me purane (<2000) aur naye (>=2010) dono — sirf pool
+       ke andar se. Club me purana quota nahi: 2000 se pehle ka original
+       Club me aata hi nahi. */
     if(info.floorKind&&picked.length>=12){
       var quota=Math.round(picked.length*0.28);
-      [["old",function(s){return s.year>0&&s.year<2000;}],["new",function(s){return s.year>=2010;}]].forEach(function(pair){
+      var eraPairs=info.clubKindSel?[["new",function(s){return s.year>=2010;}]]
+        :[["old",function(s){return s.year>0&&s.year<2000;}],["new",function(s){return s.year>=2010;}]];
+      eraPairs.forEach(function(pair){
         var have=picked.filter(pair[1]).length;
         for(var j=0;j<scored.length&&have<quota;j++){
           var cand=scored[j].s;
@@ -5495,14 +5600,14 @@ function resetWizard(){state.step=1;renderWizard();}
 
 /* ============ SONG LISTS ============ */
 var LISTS=[
- ["Punjabi Club Songs","Bhangra bangers with AP Dhillon, Diljit and Guru Randhawa — Punjabi club songs at full energy.",function(s){return s.lang==="punjabi"&&isClubSong(s);}],
+ ["Punjabi Club Songs","Brown Rang, Dope Shope, Angreji Beat and Proper Patola — Punjabi club bangers at full energy.",function(s){return s.lang==="punjabi"&&isClubSong(s);}],
  ["Yo Yo Honey Singh","Brown Rang, Dope Shope, Angreji Beat and Blue Eyes — the old Honey Singh songs everyone knows.",function(s){return s.artist.indexOf("Honey Singh")>=0;}],
- ["Bollywood Club Songs","Big Bollywood club bangers, old and new, all in one list.",function(s){return (s.lang==="hindi"||s.lang==="retro")&&isClubSong(s);}],
- ["Hindi Party Songs","The Hindi songs that fill the dance floor.",function(s){return s.lang==="hindi"&&isPeakSong(s);}],
+ ["Bollywood Club Songs","Big Bollywood club bangers, picked by hand, all in one list.",function(s){return (s.lang==="hindi"||s.lang==="retro")&&isClubSong(s);}],
+ ["Hindi Party Songs","The Hindi songs that fill the dance floor.",function(s){return s.lang==="hindi"&&isPeakSong(s)&&!isOldRomantic(s);}],
  ["English Party Songs","English pop and hip-hop that gets everyone moving.",function(s){return s.lang==="english"&&isPeakSong(s);}],
  ["Wedding Club Songs","Full-energy club songs that always work at weddings.",function(s){return s.kinds.indexOf("wedding")>=0&&isClubSong(s);}],
  ["Old Bollywood Songs","Loved old songs by Lata, Kishore, Asha and Bappi.",function(s){return s.lang==="retro";}],
- ["90s Club Songs","Tu Cheez Badi, Koi Mil Gaya and Chura Ke Dil Mera — club bangers from the 90s.",function(s){return s.lang==="hindi"&&s.year>=1990&&s.year<2000&&isClubSong(s);}],
+ ["90s Party Songs","Tu Cheez Badi, Chaiyya Chaiyya and Chamma Chamma — 90s dance songs for the party floor.",function(s){return s.lang==="hindi"&&s.year>=1990&&s.year<2000&&isPeakSong(s)&&!isOldRomantic(s);}],
  ["2000s Club Songs","Dhoom Machale, Kajra Re and Mauja Hi Mauja — club bangers from the 2000s.",function(s){return s.lang==="hindi"&&s.year>=2000&&s.year<2010&&isClubSong(s);}],
  ["Latest Club Songs","Tauba Tauba, Aayi Nai and Jhoome Jo Pathaan — new club bangers.",function(s){return s.lang==="hindi"&&s.year>=2020&&isClubSong(s);}],
  ["Hindi Love Songs","Slow Hindi love songs by Arijit, Atif and others.",function(s){return s.lang==="hindi"&&s.kinds.indexOf("romantic")>=0;}],
