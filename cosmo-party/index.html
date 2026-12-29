@@ -754,7 +754,7 @@ body{min-height:100dvh;background:radial-gradient(70vw 55vh at 88% -10%,rgba(90,
 /* ============ SONG DATABASE (official audio / audio-only uploads) ============ */
 /* [title, artist, lang, kinds, year, durationSec, hookSec, youtubeAudioId, energy1-5, mainstream1-5] */
 var RAW = [
-/* HINDI party/dance/wedding */
+/* HINDI party/club/wedding */
 ["Kala Chashma","Badshah, Neha Kakkar","hindi","dance,party,wedding,workout",2016,192,38,"cCmZ7aFU1xY",5,5],
 ["Kar Gayi Chull","Badshah, Amaal Mallik","hindi","dance,party,wedding",2016,190,42,"iRp5dvpnbek",5,5],
 ["London Thumakda","Labh Janjua, Neha Kakkar","hindi","dance,party,wedding",2014,231,30,"N5bELC8MXeU",5,5],
@@ -956,7 +956,7 @@ var RAW = [
 ["Johnny Johnny Yes Papa","LooLoo Kids","english","kids",2016,101,24,"F4tHL8reNCs",3,4],
 ["Wheels on the Bus","Raffi","english","kids,chill",1985,101,24,"dQzsGeEUDVI",2,3],
 ["Twinkle Twinkle Little Star","Love to Sing","english","kids,chill",2015,128,28,"S17c9J32krs",1,3],
-/* HINDI/BOLLYWOOD DANCE — retro, 90s, 2000s, 2010s, naye (official audio) */
+/* HINDI/BOLLYWOOD CLUB — retro, 90s, 2000s, 2010s, naye (official audio) */
 ["Badan Pe Sitare","Mohammed Rafi","retro","dance,party,wedding",1969,283,42,"NXOe6Q6itbg",4,4],
 ["Piya Tu Ab To Aaja","Asha Bhosle","retro","dance,party",1971,331,38,"x_ugkJsQPR8",5,5],
 ["Mehbooba Mehbooba","R.D. Burman","retro","dance,party",1975,235,44,"E22-45q0vD4",4,5],
@@ -4139,15 +4139,16 @@ var VERIFIED={"Kala Chashma":[106, "8B", -4.2],
 "Dheere Dheere":[84, "8B", -8.0],
 "Breakup Party":[123, "2B", -6.9]};
 /* ===== ENERGY 1-10 (BPM se alag) + HARD LOCK =====
-   Tier B origin rules: dance/party/workout origin = energy 7 peak-eligible.
+   Tier B origin rules: club/party/workout origin = energy 7 peak-eligible
+   (catalogue ka purana dance tag load hote hi club ban jata hai).
    WEDDING origin energy 7 NAHI hai: shaadi me sangeet dance bhi hota hai aur
-   slow vidaai/kudmayi bhi — wedding-only gaana energy 5, peak/dance set me
-   kabhi nahi (Kudmayi wala sabak, 2026-12-29). Wedding ke saath dance/party
+   slow vidaai/kudmayi bhi — wedding-only gaana energy 5, peak/club set me
+   kabhi nahi (Kudmayi wala sabak, 2026-12-29). Wedding ke saath club/party
    origin bhi ho tabhi dance floor wala mana jayega.
-   romantic/sad/chill/devotional/kids origin = energy <=4 HARD LOCK, dance/party/peak
+   romantic/sad/chill/devotional/kids origin = energy <=4 HARD LOCK, club/party/peak
    set me kabhi nahi, chahe BPM kuch bhi ho. Origin takraaye (bulk tag) to neeche
    wala jeetega. Curated (saal wala) gaana editorial energy se: 5->9, 4->8;
-   romantic/sad + dance tag par editorial <=3 ho to slow lock (Dheere Dheere).
+   romantic/sad + club tag par editorial <=3 ho to slow lock (Dheere Dheere).
    Naam wali SLOW_LOCK list: jaane-pehchane slow gaane, tag kuch bhi ho, lock.
    Remix/mashup/dance-mix version is lock se bahar hai (woh tez hota hai).
    Title lock keywords (slowed/reverb/lofi/unplugged/acoustic/sad/bewafa/dard/
@@ -4164,8 +4165,8 @@ function normTitle(t){
 }
 var ENERGY_FIX={"jogi":4,"sakhiyaan":4,"brown rang":7,"aika dajiba":8,
   "lat lag gayee":9,"dope shope":8,"zingaat":9,"saturday saturday":8,"dum maro dum":6.5,"ilahi":6.5};
-/* Naam se slow lock — ye gaane slow hain, catalogue tag dance/party/wedding
-   kuch bhi kahe. Dance/party/peak set me kabhi nahi ghusenge. */
+/* Naam se slow lock — ye gaane slow hain, catalogue tag club/party/wedding
+   kuch bhi kahe. Club/party/peak set me kabhi nahi ghusenge. */
 var SLOW_LOCK=["kudmayi","jogi","sakhiyaan","dheere dheere","filhall","pachtaoge",
 "tujhe kitna chahne lage","raataan lambiyan","kesariya","tum hi ho","channa mereya",
 "ae dil hai mushkil","agar tum saath ho","kabira","samjhawan","bolna","humsafar",
@@ -4200,7 +4201,7 @@ RAW.forEach(function(r){
 });
 function deriveEnergy10(title,kinds,year,energy){
   var lockKinds=["romantic","sad","chill","devotional","kids"];
-  var floorKinds=["dance","party","workout"]; /* wedding floor nahi hai */
+  var floorKinds=["club","party","workout"]; /* wedding floor nahi hai */
   var hasLock=kinds.some(function(k){return lockKinds.indexOf(k)>=0;});
   var hasFloor=kinds.some(function(k){return floorKinds.indexOf(k)>=0;});
   var remix=/remix|mashup|dj mix/i.test(title);
@@ -4216,16 +4217,16 @@ function deriveEnergy10(title,kinds,year,energy){
   }else if(hasLock&&hasFloor&&year===0){
     e10=4;locked=true; /* bulk origin takraav: neeche wala jeeta, suraksha pehle */
   }else if(hasFloor&&year>0&&energy<=3&&(kinds.indexOf("romantic")>=0||kinds.indexOf("sad")>=0)){
-    e10=4;locked=true; /* curated slow romantic, dance tag ke bawjud lock */
+    e10=4;locked=true; /* curated slow romantic, club tag ke bawjud lock */
   }else if(hasFloor){
     e10=year>0?(energy>=5?9:energy===4?8:6):7;
     if(remix)e10=Math.min(9,e10+1);
   }else if(weddingOnly){e10=5;} /* wedding-only: energy 5, peak kabhi nahi */
   else if(kinds.indexOf("drive")>=0){e10=5;}
-  else{e10=null;} /* Tier C unknown: peak/dance/party me nahi */
+  else{e10=null;} /* Tier C unknown: peak/club/party me nahi */
   var fix=ENERGY_FIX[normTitle(title)];
   if(fix!=null){e10=fix;locked=fix<=4;verified=true;}
-  return {e10:e10,locked:locked,danceOrigin:hasFloor&&year===0,verified:verified,
+  return {e10:e10,locked:locked,floorOrigin:hasFloor&&year===0,verified:verified,
     slowName:slowName,weddingOnly:weddingOnly};
 }
 var SONGS = RAW.map(function(r,i){
@@ -4244,8 +4245,11 @@ var SONGS = RAW.map(function(r,i){
     }
     if(cur){kinds=cur[3].split(",");energy=cur[8];}
   }
+  /* Dance option ab Club hai: catalogue ka dance tag andar club naam se
+     chalta hai. Club membership tag se nahi, energy 8+ se tay hoti hai. */
+  kinds=kinds.map(function(k){return k==="dance"?"club":k;});
   var v=VERIFIED[title]||null;
-  var base=kinds.indexOf("workout")>=0?128:kinds.indexOf("dance")>=0?112:kinds.indexOf("party")>=0?108:
+  var base=kinds.indexOf("workout")>=0?128:kinds.indexOf("club")>=0?112:kinds.indexOf("party")>=0?108:
     kinds.indexOf("devotional")>=0?72:kinds.indexOf("kids")>=0?104:kinds.indexOf("sad")>=0?76:
     kinds.indexOf("romantic")>=0?84:kinds.indexOf("chill")>=0?88:96;
   var bpm=v?v[0]:Math.round(base+(energy-3)*5); /* internal estimate, display nahi */
@@ -4257,7 +4261,7 @@ var SONGS = RAW.map(function(r,i){
                                :Math.max(0.7,Math.min(1,1.04-energy*0.045-(r[9]-3)*0.02));
   var en=deriveEnergy10(title,kinds,year,energy);
   return {id:i,title:title,artist:r[1],lang:r[2],kinds:kinds,year:year,dur:r[5],hook:hookStart,yt:r[7],
-    energy:energy,energy10:en.e10,locked:en.locked,danceOrigin:en.danceOrigin,main:r[9],
+    energy:energy,energy10:en.e10,locked:en.locked,floorOrigin:en.floorOrigin,main:r[9],
     energyVerified:en.verified,slowName:en.slowName,weddingOnly:en.weddingOnly,
     bpm:bpm,bpmVerified:!!v,camelot:camelot,segBars:segBars,hookEnd:hookStart+segBars*bar,
     gainTrim:gainTrim,verified:!!v};
@@ -4273,11 +4277,30 @@ function effEnergy10(s){
   return e;
 }
 function isPeakSong(s){var e=effEnergy10(s);return !s.locked&&e!=null&&e>=7;}
-function isDanceSong(s){var e=effEnergy10(s);return !s.locked&&e!=null&&e>=6;}
+function isFloorSong(s){var e=effEnergy10(s);return !s.locked&&e!=null&&e>=6;}
+/* Club = sirf sabse mast energetic gaane: energy 8+ wale item song, DJ remix,
+   Punjabi party anthem, Bollywood club banger (Lat Lag Gayee, Dope Shope,
+   Saki Saki, Saturday Saturday, Zingaat type). Halka dance gaana energy 6-7
+   Club me nahi aayega, woh Party me rahega. Kids/sad/devotional club nahi. */
+function isClubSong(s){
+  var e=effEnergy10(s);
+  return !s.locked&&!s.slowName&&e!=null&&e>=8
+    &&(s.kinds.indexOf("club")>=0||s.kinds.indexOf("party")>=0)
+    &&s.kinds.indexOf("kids")<0&&s.kinds.indexOf("sad")<0&&s.kinds.indexOf("devotional")<0;
+}
+/* Kind membership: Club energy 8+ se tay hota hai, Party me halke dance
+   gaane bhi aate hain, baaki kind apne tag se. */
+function hasKind(s,k){
+  if(k==="club")return isClubSong(s);
+  if(k==="party")return s.kinds.indexOf("party")>=0
+    ||(s.kinds.indexOf("club")>=0&&!isClubSong(s)&&isFloorSong(s)
+       &&s.kinds.indexOf("kids")<0&&s.kinds.indexOf("sad")<0);
+  return s.kinds.indexOf(k)>=0;
+}
 
 /* ============ WIZARD DATA ============ */
 var LANGS=[["hindi","Hindi","Hindi film and pop songs"],["punjabi","Punjabi","Bhangra and Punjabi pop"],["english","English","Pop and hip-hop from everywhere"],["tamil","Tamil","Tamil film and pop songs"],["telugu","Telugu","Telugu film and pop songs"],["marathi","Marathi","Popular Marathi songs"],["bengali","Bengali","Popular Bengali songs"],["kannada","Kannada","Popular Kannada songs"],["malayalam","Malayalam","Popular Malayalam songs"],["gujarati","Gujarati","Popular Gujarati songs"],["retro","Retro","Loved songs from the old days"],["anything","Anything","A mix of everything"]];
-var KINDS=[["dance","Dance","Songs to dance to"],["party","Party","Big, loud party songs"],["romantic","Romantic","Soft love songs"],["chill","Chill","Calm and easy"],["sad","Sad","Slow, emotional songs"],["devotional","Devotional","Songs for prayer time"],["workout","Workout","Fast songs for exercise"],["drive","Drive","Songs for the road"],["wedding","Wedding","Songs for wedding functions"],["kids","Kids","Songs children enjoy"]];
+var KINDS=[["club","Club","Only full-energy bangers — item songs, DJ remixes"],["party","Party","Big party songs, lighter dance songs too"],["romantic","Romantic","Soft love songs"],["chill","Chill","Calm and easy"],["sad","Sad","Slow, emotional songs"],["devotional","Devotional","Songs for prayer time"],["workout","Workout","Fast songs for exercise"],["drive","Drive","Songs for the road"],["wedding","Wedding","Songs for wedding functions"],["kids","Kids","Songs children enjoy"]];
 var STAGES=[["warming","Just starting","Guests are still coming"],["peak","Full swing","Everyone is dancing"],["winding","Slowing down","The party is ending"],["background","In the background","Music while people talk"]];
 var SIZES=[["justus","Small group","2–5 people"],["house","Home party","10–20 people"],["big","Big party","20–50 people"],["venue","Very big party","50+ people"]];
 
@@ -4322,7 +4345,7 @@ function gradStyle(i){var g=GRADS[i%GRADS.length];return 'style="--g1:'+g[0]+';-
 var LANG_COUNT={},KIND_COUNT={};
 SONGS.forEach(function(s){
   LANG_COUNT[s.lang]=(LANG_COUNT[s.lang]||0)+1;
-  s.kinds.forEach(function(k){KIND_COUNT[k]=(KIND_COUNT[k]||0)+1;});
+  KINDS.forEach(function(o){if(hasKind(s,o[0]))KIND_COUNT[o[0]]=(KIND_COUNT[o[0]]||0)+1;});
 });
 LANG_COUNT.anything=SONGS.length;
 function fmtCount(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,",");}
@@ -4485,9 +4508,12 @@ function summaryText(){
    - Language: sirf select ki hui bhasha (Anything = sab).
    - Kind: har gaane me kam se kam ek select kiya kind (wedding = wedding hi,
      romantic = romantic hi).
-   - Dance/Party/Workout kind ya Peak stage: romantic/sad/chill-lock pool se
-     bahar; peak me energy>=7 pakka, dance/party me energy>=6.
-   - Warming: energy 3-6 (dance kind ho to 6-8, peak anthem nahi).
+   - Club kind: sirf energy 8+ wale club banger, ek bhi halka gaana nahi.
+   - Party/Workout kind ya Peak stage: romantic/sad/chill-lock pool se
+     bahar; peak me energy>=7 pakka, party me energy>=6 (halke dance gaane
+     Party me hi rahenge).
+   - Warming: energy 3-6 (party kind ho to 6-8, peak anthem nahi; club
+     select ho to club wala hisaab hi chalega).
    - Background: energy <=4. Winding: energy <=8, arc neeche utarta hai.
    Set banne ke baad audit; fail ho to galat gaana hata kar pool se refill —
    user ko galat set kabhi nahi dikhega. Pool chhota ho to set chhota hoga,
@@ -4495,26 +4521,29 @@ function summaryText(){
 function selectionPool(){
   var wantLangs=state.langs.indexOf("anything")>=0||!state.langs.length?null:state.langs;
   var slowKind=state.kinds.some(function(k){return ["romantic","sad","chill","devotional","kids"].indexOf(k)>=0;});
-  var floorKind=state.kinds.some(function(k){return ["dance","party","workout"].indexOf(k)>=0;});
-  var danceKindSel=state.kinds.some(function(k){return k==="dance"||k==="party";});
+  var floorKind=state.kinds.some(function(k){return ["club","party","workout"].indexOf(k)>=0;});
+  var clubKindSel=state.kinds.indexOf("club")>=0;
+  var clubPartySel=clubKindSel||state.kinds.indexOf("party")>=0;
   var wantPeak=state.stage==="peak"&&!slowKind;
   var pool=SONGS.filter(function(s){
     if(wantLangs&&wantLangs.indexOf(s.lang)<0)return false;
-    if(state.kinds.length&&!s.kinds.some(function(k){return state.kinds.indexOf(k)>=0;}))return false;
+    if(state.kinds.length&&!state.kinds.some(function(k){return hasKind(s,k);}))return false;
     if(state.kinds.length&&s.kinds.indexOf("kids")>=0&&state.kinds.indexOf("kids")<0)return false;
     if(state.kinds.length&&s.kinds.indexOf("sad")>=0&&state.kinds.indexOf("sad")<0)return false;
-    if(danceKindSel&&s.weddingOnly)return false; /* wedding-only slow gaana dance/party pool me nahi */
+    if(clubPartySel&&s.weddingOnly)return false; /* wedding-only slow gaana club/party pool me nahi */
     var e=effEnergy10(s);
-    if(floorKind||wantPeak){
+    if(clubKindSel){
+      if(!isClubSong(s))return false; /* Club me sirf energy 8+ banger */
+    }else if(floorKind||wantPeak){
       if(s.locked||s.slowName)return false;
       if(wantPeak||state.stage==="peak"){if(!isPeakSong(s))return false;}
-      else if(!isDanceSong(s))return false;
+      else if(!isFloorSong(s))return false;
     }
     if(state.stage==="warming"&&!floorKind&&!slowKind){
       var warmCap=state.kinds.indexOf("wedding")>=0?8:6; /* shaadi warming: halke sangeet dance bhi, slow vidaai bhi */
       if(e==null||e<3||e>warmCap)return false;
     }
-    if(state.stage==="warming"&&floorKind){
+    if(state.stage==="warming"&&floorKind&&!clubKindSel){
       if(e==null||e>8)return false; /* warming me 9-10 wale peak anthem nahi */
     }
     if(state.stage==="background"&&!floorKind){
@@ -4525,7 +4554,7 @@ function selectionPool(){
     }
     return true;
   });
-  return {pool:pool,wantPeak:wantPeak,floorKind:floorKind,danceKindSel:danceKindSel};
+  return {pool:pool,wantPeak:wantPeak,floorKind:floorKind,clubKindSel:clubKindSel,clubPartySel:clubPartySel};
 }
 function auditSet(set,info){
   /* har gaana selection me hai ya nahi — ek bhi galat to fail */
@@ -4533,19 +4562,21 @@ function auditSet(set,info){
   for(var i=0;i<set.length;i++){
     var s=set[i];
     if(wantLangs&&wantLangs.indexOf(s.lang)<0)return false;
-    if(state.kinds.length&&!s.kinds.some(function(k){return state.kinds.indexOf(k)>=0;}))return false;
+    if(state.kinds.length&&!state.kinds.some(function(k){return hasKind(s,k);}))return false;
     if(state.kinds.length&&s.kinds.indexOf("kids")>=0&&state.kinds.indexOf("kids")<0)return false;
     if(state.kinds.length&&s.kinds.indexOf("sad")>=0&&state.kinds.indexOf("sad")<0)return false;
-    if(info.danceKindSel&&s.weddingOnly)return false;
-    if(info.floorKind||info.wantPeak){
+    if(info.clubPartySel&&s.weddingOnly)return false;
+    if(info.clubKindSel){
+      if(!isClubSong(s))return false; /* Club audit: halka gaana fail */
+    }else if(info.floorKind||info.wantPeak){
       if(s.locked||s.slowName)return false; /* naam wali slow lock list audit me bhi */
       if(info.wantPeak||state.stage==="peak"){if(!isPeakSong(s))return false;}
-      else if(!isDanceSong(s))return false;
+      else if(!isFloorSong(s))return false;
     }
   }
   if(info.wantPeak&&set.length){
-    var hi=set.filter(function(s){return effEnergy10(s)>=8||s.danceOrigin;}).length;
-    if(hi/set.length<0.6)return false; /* 60% energy>=8 ya dance-origin */
+    var hi=set.filter(function(s){return effEnergy10(s)>=8||s.floorOrigin;}).length;
+    if(hi/set.length<0.6)return false; /* 60% energy>=8 ya floor-origin */
   }
   return true;
 }
@@ -4561,7 +4592,7 @@ function generateSet(){
       if(store.data.likes[s.id])score+=3;
       score+=Math.min(2,(store.data.plays[s.id]||0)*0.5)-Math.min(6,(store.data.skips[s.id]||0)*1.5);
       if(state.set&&state.set.indexOf(s)>=0)score-=3.5; /* pichhle set ke gaane dobara nahi */
-      var kindHits=s.kinds.filter(function(k){return state.kinds.indexOf(k)>=0;}).length;
+      var kindHits=state.kinds.filter(function(k){return hasKind(s,k);}).length;
       score+=kindHits*2.5;
       state.artists.forEach(function(a){if(s.artist.toLowerCase().indexOf(a.toLowerCase())>=0)score+=9;});
       var e=effEnergy10(s);
@@ -4576,7 +4607,7 @@ function generateSet(){
       if(lead!=="Various Artists"&&(usedArtist[lead]||0)>=3&&picked.length<wantCount-6)continue;
       usedArtist[lead]=(usedArtist[lead]||0)+1;picked.push(s);
     }
-    /* era mix: dance/party set me purane (<2000) aur naye (>=2010) dono —
+    /* era mix: club/party set me purane (<2000) aur naye (>=2010) dono —
        sirf pool ke andar se, selection rule tode bina */
     if(info.floorKind&&picked.length>=12){
       var quota=Math.round(picked.length*0.28);
@@ -4681,7 +4712,8 @@ function buildSet(){
 function renderReview(){
   renderSelBars();
   var info=selectionPool();
-  var note=(info.floorKind||info.wantPeak)?" Slow love songs are not in this list — only songs with dance energy.":"";
+  var note=info.clubKindSel?" Club means only full-energy bangers — item songs, DJ remixes and party anthems. Lighter dance songs stay in Party."
+    :(info.floorKind||info.wantPeak)?" Slow love songs are not in this list — only high-energy songs.":"";
   var short=state.set.length<12?" Only this many songs fit your choices. A short list is better than wrong songs.":"";
   $("reviewSummary").innerHTML=esc(summaryText())+" — <b>"+state.set.length+" songs</b>. Each one starts at its best part."+note+short+" Tap × on any song you do not want.";
   $("reviewList").innerHTML=state.set.map(function(s,i){
@@ -5463,23 +5495,23 @@ function resetWizard(){state.step=1;renderWizard();}
 
 /* ============ SONG LISTS ============ */
 var LISTS=[
- ["Punjabi Dance Songs","Bhangra with AP Dhillon, Diljit and Guru Randhawa — Punjabi songs made for dancing.",function(s){return s.lang==="punjabi"&&isPeakSong(s);}],
+ ["Punjabi Club Songs","Bhangra bangers with AP Dhillon, Diljit and Guru Randhawa — Punjabi club songs at full energy.",function(s){return s.lang==="punjabi"&&isClubSong(s);}],
  ["Yo Yo Honey Singh","Brown Rang, Dope Shope, Angreji Beat and Blue Eyes — the old Honey Singh songs everyone knows.",function(s){return s.artist.indexOf("Honey Singh")>=0;}],
- ["Bollywood Dance Songs","Big Bollywood dance songs, old and new, all in one list.",function(s){return (s.lang==="hindi"||s.lang==="retro")&&isPeakSong(s);}],
+ ["Bollywood Club Songs","Big Bollywood club bangers, old and new, all in one list.",function(s){return (s.lang==="hindi"||s.lang==="retro")&&isClubSong(s);}],
  ["Hindi Party Songs","The Hindi songs that fill the dance floor.",function(s){return s.lang==="hindi"&&isPeakSong(s);}],
  ["English Party Songs","English pop and hip-hop that gets everyone moving.",function(s){return s.lang==="english"&&isPeakSong(s);}],
- ["Wedding Dance Songs","Dance songs that always work at weddings.",function(s){return s.kinds.indexOf("wedding")>=0&&isDanceSong(s);}],
+ ["Wedding Club Songs","Full-energy club songs that always work at weddings.",function(s){return s.kinds.indexOf("wedding")>=0&&isClubSong(s);}],
  ["Old Bollywood Songs","Loved old songs by Lata, Kishore, Asha and Bappi.",function(s){return s.lang==="retro";}],
- ["90s Dance Songs","Tu Cheez Badi, Koi Mil Gaya and Chura Ke Dil Mera — dance songs from the 90s.",function(s){return s.lang==="hindi"&&s.year>=1990&&s.year<2000&&isPeakSong(s);}],
- ["2000s Dance Songs","Dhoom Machale, Kajra Re and Mauja Hi Mauja — songs from the 2000s.",function(s){return s.lang==="hindi"&&s.year>=2000&&s.year<2010&&isPeakSong(s);}],
- ["Latest Dance Songs","Tauba Tauba, Aayi Nai and Jhoome Jo Pathaan — new songs people are dancing to.",function(s){return s.lang==="hindi"&&s.year>=2020&&isPeakSong(s);}],
+ ["90s Club Songs","Tu Cheez Badi, Koi Mil Gaya and Chura Ke Dil Mera — club bangers from the 90s.",function(s){return s.lang==="hindi"&&s.year>=1990&&s.year<2000&&isClubSong(s);}],
+ ["2000s Club Songs","Dhoom Machale, Kajra Re and Mauja Hi Mauja — club bangers from the 2000s.",function(s){return s.lang==="hindi"&&s.year>=2000&&s.year<2010&&isClubSong(s);}],
+ ["Latest Club Songs","Tauba Tauba, Aayi Nai and Jhoome Jo Pathaan — new club bangers.",function(s){return s.lang==="hindi"&&s.year>=2020&&isClubSong(s);}],
  ["Hindi Love Songs","Slow Hindi love songs by Arijit, Atif and others.",function(s){return s.lang==="hindi"&&s.kinds.indexOf("romantic")>=0;}],
- ["Tamil Dance Songs","Tamil dance songs by Anirudh, Dhanush and more.",function(s){return s.lang==="tamil"&&isPeakSong(s);}],
- ["Telugu Dance Songs","Big Telugu dance songs and love songs.",function(s){return s.lang==="telugu"&&isPeakSong(s);}],
- ["Marathi Dance Songs","From Zingaat to Apsara Aali — Marathi songs full of energy.",function(s){return s.lang==="marathi"&&isPeakSong(s);}],
- ["Bengali Dance Songs","Bengali songs for dancing. No slow songs here.",function(s){return s.lang==="bengali"&&isPeakSong(s);}],
+ ["Tamil Party Songs","Tamil party songs by Anirudh, Dhanush and more.",function(s){return s.lang==="tamil"&&isPeakSong(s);}],
+ ["Telugu Party Songs","Big Telugu party songs at full energy.",function(s){return s.lang==="telugu"&&isPeakSong(s);}],
+ ["Marathi Club Songs","From Zingaat to Apsara Aali — Marathi club bangers.",function(s){return s.lang==="marathi"&&isClubSong(s);}],
+ ["Bengali Party Songs","Bengali party songs. No slow songs here.",function(s){return s.lang==="bengali"&&isPeakSong(s);}],
  ["Kannada and Malayalam Songs","Popular Kannada and Malayalam songs, picked by hand.",function(s){return (s.lang==="kannada"||s.lang==="malayalam")&&isPeakSong(s);}],
- ["Remixes and Mashups","DJ remixes and mashups, like Love Dose x Allah Maaf Kare, made for dancing.",function(s){return /remix|mashup/i.test(s.title)&&isPeakSong(s);}],
+ ["Remixes and Mashups","DJ remixes and mashups, like Love Dose x Allah Maaf Kare, made for the club.",function(s){return /remix|mashup/i.test(s.title)&&isClubSong(s);}],
  ["Devotional Songs","Songs and mantras for prayer, morning and evening.",function(s){return s.kinds.indexOf("devotional")>=0;}],
  ["Songs for Children","Children's songs and nursery rhymes for a family party.",function(s){return s.kinds.indexOf("kids")>=0;}]
 ];
