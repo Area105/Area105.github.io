@@ -193,6 +193,140 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 .timer-row{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 22px;align-items:center}
 .timer-row .tlabel{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--grey2);width:100%}
 @media(max-width:480px){.tiles{gap:11px}.tile{padding:22px 12px 20px;min-height:152px;border-radius:30px}.btn{padding:15px 24px;font-size:18px}.hero{padding-top:28px}.topnav button{padding:9px 12px;font-size:12px}}
+
+/* ===== FLUID FULL-SCREEN LAYOUT: phone -> tablet -> laptop -> big monitor =====
+   No fixed page width anywhere. Padding, type and tiles all scale with the
+   viewport (clamp/vw), grids use auto-fit+minmax so columns appear/disappear
+   smoothly as the window resizes. Content always fills the screen width. */
+:root{--pad:clamp(16px,4vw,76px);--gap:clamp(12px,1.4vw,22px)}
+html,body{overflow-x:clip}
+body{min-height:100dvh;background:radial-gradient(70vw 55vh at 88% -10%,rgba(90,40,160,.30),transparent 60%),radial-gradient(60vw 50vh at -12% 32%,rgba(190,40,90,.20),transparent 60%),radial-gradient(55vw 45vh at 55% 115%,rgba(30,90,200,.16),transparent 60%),var(--bg)}
+.wrap{max-width:none;width:100%;margin:0;padding:0 var(--pad) clamp(48px,7vh,90px)}
+.topbar{max-width:none;width:100%;margin:0;padding:clamp(14px,2.2vh,24px) var(--pad);position:sticky;top:0;z-index:30;background:rgba(5,5,5,.68);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.06)}
+.wordmark{font-size:clamp(17px,1.5vw,23px)}
+.topnav button{font-size:clamp(12px,1vw,14px);padding:clamp(9px,1.1vh,13px) clamp(13px,1.4vw,22px)}
+.view,.view>div,.hero,.wizard,.tiles,.tile,.songlist,.songrow,.listrow{min-width:0}
+/* hero scales with screen */
+.hero{padding:clamp(26px,6vh,72px) 0 clamp(6px,2vh,20px)}
+.hero-naaux{font-size:clamp(40px,11vw,196px)}
+.hero-sub{font-size:clamp(26px,4.6vw,64px)}
+.hero-line{font-size:clamp(24px,4vw,56px)}
+.hero-p{font-size:clamp(16px,1.35vw,21px);max-width:62ch}
+.helper{font-size:clamp(14px,1.1vw,17px)}
+/* wizard */
+.wizard{margin-top:clamp(30px,6vh,64px)}
+.question{font-size:clamp(38px,6.2vw,92px)}
+.instruction{font-size:clamp(15px,1.3vw,20px)}
+.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+.tile{min-height:clamp(152px,42vw,210px);border-radius:clamp(28px,3.4vw,44px);padding:clamp(20px,3vw,36px) clamp(12px,2vw,28px)}
+.tile .t-label{font-size:clamp(20px,2.2vw,32px)}
+.tile .t-sub{font-size:clamp(13px,1.05vw,16px)}
+.tile .t-num{font-size:clamp(26px,2.4vw,38px)}
+.tile .t-icon,.tile .t-icon svg{width:clamp(28px,2.6vw,40px);height:clamp(28px,2.6vw,40px)}
+.btn{font-size:clamp(17px,1.4vw,22px);padding:clamp(14px,1.8vh,20px) clamp(24px,2.6vw,44px)}
+.chip{font-size:clamp(15px,1.2vw,19px);padding:clamp(10px,1.4vh,15px) clamp(16px,1.8vw,26px)}
+.searchbox{font-size:clamp(16px,1.3vw,20px);padding:clamp(15px,2vh,21px) clamp(18px,2vw,28px)}
+.h-giant{font-size:clamp(44px,7vw,110px)}
+.summary{font-size:clamp(15px,1.25vw,20px);max-width:72ch}
+.eyebrow{font-size:clamp(12px,1vw,15px)}
+/* song rows + lists: fluid multi-column wherever there is room */
+.songlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));column-gap:clamp(24px,3vw,56px)}
+#listsBox,#savedBox,#historyBox{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:var(--gap);align-items:start}
+#listsBox>.saved-h,#savedBox>.saved-h,#savedBox>.summary,#historyBox>.saved-h,#historyBox>.summary,#historyBox>#playHistory{grid-column:1/-1}
+.listrow{margin-bottom:0;min-height:clamp(118px,17vh,168px);border-radius:clamp(28px,3vw,42px);padding:clamp(22px,3vh,34px) clamp(20px,2.4vw,36px)}
+.listrow .lname{font-size:clamp(24px,2.6vw,40px)}
+.listrow .lcount{font-size:clamp(28px,2.6vw,42px)}
+.saved-h{font-size:clamp(24px,2.4vw,38px)}
+/* player: phone = full-screen stacked player, sticky transport thumb-bar */
+.artwork{height:clamp(360px,60dvh,560px);max-height:none;aspect-ratio:auto;border-radius:clamp(30px,4vw,52px)}
+.disc{width:min(46vw,230px);height:min(46vw,230px)}
+.art-title{font-size:clamp(28px,6vw,52px)}
+.now-title{font-size:clamp(36px,7vw,72px)}
+.transport{position:sticky;bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:20;background:rgba(12,10,18,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:10px;margin-top:18px}
+.playbtn{width:clamp(76px,9vw,104px);height:clamp(76px,9vw,104px)}
+.tbtn{width:clamp(54px,6.4vw,72px);height:clamp(54px,6.4vw,72px)}
+.player-tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+.tool{min-width:0}
+.building{min-height:calc(100dvh - 170px);display:flex;flex-direction:column;justify-content:center;padding:40px 0}
+.footer p{max-width:78ch}
+/* ---------- tablet: beech wala layout ---------- */
+@media(min-width:640px){
+ .tiles{grid-template-columns:repeat(auto-fit,minmax(min(100%,clamp(175px,23vw,235px)),1fr))}
+ .tile{min-height:clamp(190px,26vw,250px)}
+ .hero-p{max-width:56ch}
+ .player-tools{grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+}
+@media(min-width:760px){
+ /* player: artwork left, controls right, queue under controls */
+ #view-player>div{display:grid;grid-template-columns:minmax(320px,42%) minmax(0,1fr);column-gap:clamp(28px,4vw,72px);align-items:start;
+  grid-template-areas:"eyebrow eyebrow" "art title" "art artist" "art meta" "art seek" "art transport" "art trans" "art tools" "art tnote" "art note" "art queueh" "art queue"}
+ #view-player .eyebrow{grid-area:eyebrow}
+ #artwork{grid-area:art;position:sticky;top:104px;height:min(74dvh,720px);min-height:460px;margin-top:18px}
+ .disc{width:min(24vw,260px);height:min(24vw,260px)}
+ #nowTitle{grid-area:title}#nowArtist{grid-area:artist}#nowMeta{grid-area:meta}
+ #view-player .seek-row{grid-area:seek}
+ #view-player .transport{grid-area:transport;position:static;justify-content:flex-start;padding:0;background:none;border:0;backdrop-filter:none;-webkit-backdrop-filter:none}
+ #transRow{grid-area:trans}#view-player .player-tools{grid-area:tools}
+ #transNext{grid-area:tnote}#playerNote{grid-area:note}
+ #view-player .queue-h{grid-area:queueh}#queueList{grid-area:queue}
+ /* review + list detail: sticky side panel, songs fill the rest */
+ #view-review>div,#view-listdetail>div{display:grid;grid-template-columns:minmax(320px,36%) minmax(0,1fr);column-gap:clamp(28px,4vw,72px);align-items:start}
+ .side{position:sticky;top:104px;min-width:0}
+ .side .action-row{flex-direction:column}.side .action-row .btn{width:100%}
+ #reviewList,#listSongs{margin-top:10px}
+ .approve-again{display:none}
+}
+/* ---------- laptop / PC: pura full-screen UI ---------- */
+@media(min-width:1024px){
+ .hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);column-gap:clamp(32px,5vw,96px);align-items:end;
+  grid-template-areas:"name name" "sub p" "line helper";min-height:clamp(380px,56dvh,640px);align-content:center}
+ .hero-naaux{grid-area:name}.hero-sub{grid-area:sub}.hero-line{grid-area:line}
+ .hero-p{grid-area:p;margin:0 0 10px}.helper{grid-area:helper;margin:0}
+ .tiles{grid-template-columns:repeat(auto-fit,minmax(min(100%,clamp(205px,14.2vw,999px)),1fr))}
+ .tile{min-height:clamp(210px,17vw,290px)}
+ .question{max-width:14ch}
+ .wiz-nav{margin-top:clamp(26px,4vh,44px)}
+ .footer{display:grid;grid-template-columns:minmax(0,1.4fr) auto;column-gap:48px;align-items:start}
+ .footer .flinks{margin-top:0;justify-content:flex-end}
+ .signin{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);column-gap:clamp(36px,6vw,110px);align-items:center;min-height:calc(100dvh - 190px);padding:40px 0;
+  grid-template-areas:"eyebrow summary" "title google" "title small" "title again"}
+ .signin .eyebrow{grid-area:eyebrow}.signin .h-giant{grid-area:title}
+ .signin .summary{grid-area:summary;margin:0}.signin .google-btn{grid-area:google;margin-top:18px}
+ .signin .small{grid-area:small}.signin .again-link{grid-area:again;justify-self:start}
+ .privacy{display:grid;grid-template-columns:minmax(220px,.8fr) minmax(0,1.4fr);column-gap:clamp(32px,5vw,90px);align-items:start}
+ .privacy .eyebrow,.privacy .h-giant,.privacy .summary,.privacy>div{grid-column:1/-1}
+ .privacy h2{margin:26px 0 0;font-size:clamp(24px,2.2vw,36px)}
+ .privacy p{margin:26px 0 0;font-size:clamp(15px,1.2vw,19px);max-width:72ch}
+ .modal{max-width:min(560px,92vw)}
+}
+@media(min-width:1600px){
+ .songlist{grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr))}
+ .tile{min-height:clamp(240px,15vw,320px)}
+}
+/* chhota phone: kuch toote nahi */
+@media(max-width:380px){
+ .topnav button{padding:8px 10px;font-size:11px}
+ .wordmark{font-size:15px}
+ .tile{min-height:142px}
+ .artwork{height:52dvh;min-height:330px}
+}
+
+/* phone top bar: sab button ek line me, kuch kate nahi */
+@media(max-width:639px){
+ :root{--pad:14px}
+ .topbar{gap:8px}
+ .wordmark{font-size:15px;letter-spacing:.04em;flex:none}
+ .topnav{gap:6px;min-width:0;margin-left:auto}
+ .topnav button{font-size:11px;padding:9px 11px;letter-spacing:.05em;white-space:nowrap;min-height:38px}
+ #navFull{font-size:0;padding:9px 12px}
+ #navFull:after{content:"⛶";font-size:16px;line-height:1}
+}
+@media(max-width:400px){
+ .wordmark{font-size:13.5px}
+ .topnav button{font-size:10.5px;padding:8px 9px}
+ #navFull{padding:8px 10px}
+}
+#savedBox>.songrow,#historyBox>.songrow{grid-column:1/-1}
 </style>
 </head>
 <body>
@@ -201,6 +335,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
   <button class="exitbtn" id="exitBtn" aria-label="Exit">✕</button>
   <button class="wordmark" id="wordmark">COSMO.PARTY</button>
   <nav class="topnav">
+    <button id="navFull">⛶ Full screen</button>
     <button id="navLists">Song lists</button>
     <button id="navSignin">Sign in</button>
   </nav>
@@ -244,6 +379,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
   <!-- REVIEW -->
   <section class="view" id="view-review">
     <div style="padding-top:36px">
+     <div class="side">
       <div class="eyebrow">Your set</div>
       <h2 class="h-giant">Ready when<br>you are.</h2>
       <p class="summary" id="reviewSummary"></p>
@@ -261,8 +397,9 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
         </div>
         <p class="req-note" id="reqNote"></p>
       </div>
+     </div>
       <div class="songlist" id="reviewList"></div>
-      <div style="margin-top:30px">
+      <div class="approve-again" style="margin-top:30px">
         <button class="btn btn-lime btn-block" id="approveBtn2">▶ Approve &amp; play</button>
       </div>
     </div>
@@ -325,12 +462,14 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
   <!-- LIST DETAIL -->
   <section class="view" id="view-listdetail">
     <div style="padding-top:36px">
+     <div class="side">
       <div class="eyebrow">Song list</div>
       <h2 class="h-giant" id="listTitle">—</h2>
       <p class="summary" id="listIntro"></p>
       <button class="btn btn-lime btn-block" id="playListBtn">▶ Play this as a set →</button>
+     </div>
       <div class="songlist" id="listSongs"></div>
-      <div style="margin-top:30px">
+      <div class="approve-again" style="margin-top:30px">
         <button class="btn btn-lime btn-block" id="playListBtn2">▶ Play this as a set →</button>
       </div>
     </div>
@@ -675,7 +814,19 @@ var RAW = [
 ["Aayi Nai","Pawan Singh, Simran Choudhary, Divya Kumar, Sachin-Jigar","hindi","dance,party,wedding",2024,182,42,"Fczl4UIOJ04",5,5],
 ["Naina","Diljit Dosanjh, Badshah","hindi","dance,party",2024,173,40,"3u6lLWGjFLY",4,4],
 ["Choli Ke Peeche","Diljit Dosanjh, IP Singh, Alka Yagnik, Ila Arun","hindi","dance,party,wedding",2024,178,42,"OGXRw6YjH-A",5,4],
-["Kissik","Sublahshini, Lothika","hindi","dance,party",2024,248,40,"W6FuhG6YZW0",5,4]
+["Kissik","Sublahshini, Lothika","hindi","dance,party",2024,248,40,"W6FuhG6YZW0",5,4],
+/* YO YO HONEY SINGH — purane party gaane. Official audio/lyrical label upload jahan mila wahi liya (T-Series/Planet Recordz); Brown Rang lyrical hai, Dope Shope/Angreji Beat/Get Up Jawani ka label par sirf official video hai — player hidden hai, sunai sirf audio deta hai, video kabhi dikhta nahi. */
+["Brown Rang","Yo Yo Honey Singh","punjabi","dance,party,wedding",2012,183,42,"NNsc-Ezrdh8",5,5],
+["Dope Shope","Deep Money, Yo Yo Honey Singh","punjabi","dance,party,workout",2011,192,38,"C6xvQ4_l6WI",5,5],
+["Angreji Beat","Gippy Grewal, Yo Yo Honey Singh","punjabi","dance,party,wedding",2012,273,44,"Bj3a53PYt5A",5,5],
+["Get Up Jawani","Yo Yo Honey Singh, Badshah","punjabi","dance,party,workout",2013,194,36,"CV1AwjUGocI",5,4],
+["Sunny Sunny","Yo Yo Honey Singh, Neha Kakkar","hindi","dance,party,drive",2014,244,46,"uSBEpXYwP7o",5,5],
+["Desi Kalakaar","Yo Yo Honey Singh","hindi","party,dance,drive",2014,254,46,"6Iovt3Pe0S4",4,5],
+["Love Dose","Yo Yo Honey Singh","hindi","party,dance,romantic",2014,225,42,"0E0YtltKH70",4,5],
+["Issey Kehte Hain Hip Hop","Yo Yo Honey Singh, Lil Golu","hindi","party,dance,workout",2014,195,36,"At7ipGyZS_8",5,4],
+["Aata Majhi Satakli","Ajay-Atul, Mamta Sharma, Yo Yo Honey Singh","hindi","dance,party,wedding",2014,194,38,"JUx-9vQ9YHc",5,5],
+["Dheere Dheere","Yo Yo Honey Singh","hindi","romantic,chill,dance",2015,213,48,"-htRKmk1KcU",3,5],
+["Breakup Party","Yo Yo Honey Singh, Leo","hindi","party,dance",2015,283,40,"I5zzFLcshD8",5,4]
 ];
 /* BPM + Camelot key + loudness, verified per song against tempo/key
    databases on 2026-12-29: Deezer catalogue match (title + artist/composer
@@ -689,7 +840,7 @@ var RAW = [
    their key weight in ordering is ZERO (see harmonicOrder), transitions
    avoid long harmonic overlaps for them, and bpm falls back to a
    genre/energy estimate used only for phrase timing. No hash-derived
-   Camelot anywhere. Unverified: Burj Khalifa, Morni, Munbe Vaa, Butta Bomma, Samajavaragamana, Inkem Inkem, Vachinde, Choosi Chudangane, Ramuloo Ramulaa, Malhar Wari, Bojhena Shey Bojhena, Mon Majhi Re, Tomake Chai, Phagun Haway Haway, Usire Usire, Sanedo, Gayatri Mantra, Achyutam Keshavam, Yaar Bina Chain Kahan Re, Jumma Chumma De De, Tu Cheez Badi Hai Mast Mast, Husn Hai Suhana, Sona Kitna Sona Hai, Ishq Tera Tadpave, Munni Badnaam Hui, Char Bottle Vodka */
+   Camelot anywhere. Unverified: Burj Khalifa, Morni, Munbe Vaa, Butta Bomma, Samajavaragamana, Inkem Inkem, Vachinde, Choosi Chudangane, Ramuloo Ramulaa, Malhar Wari, Bojhena Shey Bojhena, Mon Majhi Re, Tomake Chai, Phagun Haway Haway, Usire Usire, Sanedo, Gayatri Mantra, Achyutam Keshavam, Yaar Bina Chain Kahan Re, Jumma Chumma De De, Tu Cheez Badi Hai Mast Mast, Husn Hai Suhana, Sona Kitna Sona Hai, Ishq Tera Tadpave, Munni Badnaam Hui, Char Bottle Vodka, Brown Rang, Dope Shope, Angreji Beat, Get Up Jawani (Planet Recordz Punjabi catalogue Deezer/Spotify par nahi mila) */
 var VERIFIED={"Kala Chashma":[106, "8B", -4.2],
 "Kar Gayi Chull":[122, "10A", -5.5],
 "London Thumakda":[140, "8B", -6.6],
@@ -938,7 +1089,14 @@ var VERIFIED={"Kala Chashma":[106, "8B", -4.2],
 "Aayi Nai":[123, "12A", -5.4],
 "Naina":[97, "8B", -5.1],
 "Choli Ke Peeche":[100, "4B", -3.6],
-"Kissik":[132, "11A", -6.1]};
+"Kissik":[132, "11A", -6.1],
+"Sunny Sunny":[130, "10A", -7.6],
+"Desi Kalakaar":[156, "8B", -4.6],
+"Love Dose":[140, "10A", -4.6],
+"Issey Kehte Hain Hip Hop":[100, "9A", -5.4],
+"Aata Majhi Satakli":[158, "11A", -3.9],
+"Dheere Dheere":[84, "8B", -8.0],
+"Breakup Party":[123, "2B", -6.9]};
 var SONGS = RAW.map(function(r,i){
   var kinds=r[3].split(","),energy=r[8];
   var v=VERIFIED[r[0]]||null;
@@ -1614,6 +1772,7 @@ function resetWizard(){state.step=1;renderWizard();}
 /* ============ SONG LISTS ============ */
 var LISTS=[
  ["Punjabi Party","Bhangra, AP Dhillon, Diljit aur Guru Randhawa — dance floor Punjabi style.",function(s){return s.lang==="punjabi"&&(s.kinds.indexOf("party")>=0||s.kinds.indexOf("dance")>=0);}],
+ ["Yo Yo Honey Singh","Brown Rang, Dope Shope, Angreji Beat, Blue Eyes — purane wala Honey Singh, pura set.",function(s){return s.artist.indexOf("Honey Singh")>=0;}],
  ["Bollywood Party","Purane-naye saare bade Bollywood dance number, ek hi set me.",function(s){return (s.lang==="hindi"||s.lang==="retro")&&(s.kinds.indexOf("party")>=0||s.kinds.indexOf("dance")>=0);}],
  ["Hindi Party","Hindi ke sabse bade party gaane, ek hi set me.",function(s){return s.lang==="hindi"&&s.energy>=4;}],
  ["English Party","Global pop aur hip-hop bangers jo har room ko nacha dein.",function(s){return s.lang==="english"&&(s.kinds.indexOf("party")>=0||s.kinds.indexOf("dance")>=0);}],
@@ -1689,6 +1848,9 @@ $("playListBtn2").onclick=playList;
 $("wordmark").onclick=function(){stopAudio();show("home");};
 $("navLists").onclick=function(){renderLists();show("lists");};
 $("navSignin").onclick=function(){show("signin");};
+(function(){var b=$("navFull");if(!document.fullscreenEnabled){b.style.display="none";return;}
+ b.onclick=function(){try{if(document.fullscreenElement){document.exitFullscreen();}else{var r=document.documentElement.requestFullscreen();if(r&&r.catch)r.catch(function(){});}}catch(e){}};
+ document.addEventListener("fullscreenchange",function(){b.textContent=document.fullscreenElement?"✕ Exit full":"⛶ Full screen";});})();
 $("privacyLink").onclick=function(e){e.preventDefault();show("privacy");};
 $("privacyBack").onclick=function(){show("home");};
 document.querySelectorAll("[data-go]").forEach(function(b){
