@@ -545,7 +545,7 @@ body{min-height:100dvh;background:radial-gradient(70vw 55vh at 88% -10%,rgba(90,
       <div class="hero-naaux">COSMO<span class="hero-dot">.</span>PARTY</div>
       <div class="hero-sub">Music for your party, sorted.</div>
       <div class="hero-line" id="rotator">Start the music.</div>
-      <p class="hero-p">Answer a few quick questions. COSMO.PARTY picks the songs, starts each one <b>at its best part</b>, and mixes the next song in without a gap.</p>
+      <p class="hero-p">Answer a few quick questions. COSMO.PARTY picks the songs, plays <b>2–3 minutes of each one</b> — best part included — and mixes the next song in without a gap.</p>
       <p class="helper"><b>Your first list is free.</b> No log-in needed. You only hear the music — no video on screen.</p>
       <p class="helper" id="catCount" style="color:#e8e8ec;font-weight:700"></p>
     </div>
@@ -553,13 +553,13 @@ body{min-height:100dvh;background:radial-gradient(70vw 55vh at 88% -10%,rgba(90,
     <div class="wizard" id="wizardBox"></div>
 
     <footer class="footer">
-      <p>You tell us the language, the mood, your favourite singers and how many people are coming. We build the list and start every song at the part everyone loves, so nobody waits through a slow intro.</p>
+      <p>You tell us the language, the mood, your favourite singers and how many people are coming. We build the list and play a good long stretch of every song, best part included, so the music never feels rushed.</p>
       <div class="flinks">
         <button data-go="lists">Ready lists</button>
         <button data-go="privacy">Privacy</button>
         <button data-go="signin">Log in</button>
       </div>
-      <p style="margin-top:18px;color:var(--grey2)">Music plays through YouTube · Sound only, no music video</p>
+      <p style="margin-top:18px;color:var(--grey2)">Music plays through YouTube · Sound only, no music video<br>Ads are YouTube’s, not ours — we mute them and keep the party going, but we cannot remove them completely. With YouTube Premium signed in in this browser, no ads play.</p>
     </footer>
   </section>
 
@@ -586,6 +586,7 @@ body{min-height:100dvh;background:radial-gradient(70vw 55vh at 88% -10%,rgba(90,
         <button class="btn btn-lime" id="approveBtn">▶ Play these songs</button>
         <button class="btn btn-outline" id="rebuildBtn">↻ Make a new list</button>
       </div>
+      <p class="helper" style="margin-top:14px">While you look at the list, the first two songs are already loading quietly in the background, so any YouTube ad finishes muted before the party starts. Ads are YouTube’s — we mute them, but only YouTube Premium (signed in in this browser) removes them completely.</p>
       <button class="req-btn" id="reqToggle">+ Add a song you want</button>
       <button class="req-btn" id="saveSetBtn2">♥ Keep this list on this phone</button>
       <div class="req-form" id="reqForm">
@@ -609,6 +610,7 @@ body{min-height:100dvh;background:radial-gradient(70vw 55vh at 88% -10%,rgba(90,
     <div style="padding-top:18px">
       <div class="eyebrow">Now playing · Sound only</div>
       <div class="selbar selbar-sticky" id="selBarPlayer"></div>
+      <div class="mode-row player-mode" id="lenRow"><span class="tlabel">How much of each song?</span><button class="modebtn on" data-len="long">Long songs · 2–3 min</button><button class="modebtn" data-len="best">Best part only · ~1 min</button></div>
       <div class="mode-row player-mode" id="modeRow"><span class="tlabel">Who controls the music?</span><button class="modebtn" data-mode="auto">Auto DJ<small>The app does everything — next song, mixing and the crossfader. You just enjoy.</small></button><button class="modebtn" data-mode="manual">Manual DJ<small>You move the crossfader and choose what comes next. Songs never change by themselves.</small></button></div>
 
       <div class="dj-console glass" id="djConsole">
@@ -652,12 +654,12 @@ body{min-height:100dvh;background:radial-gradient(70vw 55vh at 88% -10%,rgba(90,
 
       <div class="wave-panel">
         <div class="wave-head">
-          <div class="wave-seg" id="waveSegLabel">Each song plays its best part. The wave below shows where that part starts and ends.</div>
+          <div class="wave-seg" id="waveSegLabel">Each song plays 2–3 minutes, best part included. The wave below shows where that stretch starts and ends.</div>
           <div class="wave-times"><span id="elapsed">0:00</span> <span>/</span> <span id="total">0:00</span></div>
         </div>
         <canvas id="waveA" tabindex="0" role="slider" aria-label="Waveform — click to move through the song"></canvas>
         <div class="wave-legend">
-          <span><i class="lg-hook"></i>Best part — this is what you hear</span>
+          <span><i class="lg-hook"></i>Best part of the song</span>
           <span><i class="lg-mix"></i>Mix point — next song starts here</span>
           <span><i class="lg-out"></i>Whole song</span>
           <span><i class="lg-play"></i>You are here</span>
@@ -682,7 +684,8 @@ body{min-height:100dvh;background:radial-gradient(70vw 55vh at 88% -10%,rgba(90,
         <button class="tool" id="shuffleBtn">Shuffle</button>
         <button class="tool" id="playNextBtn">Choose next</button>
       </div>
-      <p class="player-note" id="playerNote">Songs start at their best part and mix into each other with no silence in between. Tap “Full song” if you want to hear one from the start.</p>
+      <p class="player-note" id="playerNote">Each song plays for 2–3 minutes, best part included, and mixes into the next with no silence. Tap “Full song” to hear one from the start.</p>
+      <p class="player-note" id="adNote"><b style="color:#fff">About ads:</b> songs play through YouTube, so YouTube may insert its own ads. The next song always loads muted first, so its ad finishes silently in the background, and if an ad ever reaches the playing song we mute it straight away. We cannot remove YouTube’s ads completely — with YouTube Premium signed in in this browser, no ads will play at all.</p>
       <h3 class="queue-h">Coming up</h3>
       <div class="songlist" id="queueList" style="margin-top:8px"></div>
     </div>
@@ -693,7 +696,7 @@ body{min-height:100dvh;background:radial-gradient(70vw 55vh at 88% -10%,rgba(90,
     <div style="padding-top:36px">
       <div class="eyebrow">Ready lists</div>
       <h2 class="h-giant">Lists made for<br>every party</h2>
-      <p class="summary">No questions needed. Pick a list and every song starts at its best part — sound only, no video, no slow intros. <b id="listsTotal"></b></p>
+      <p class="summary">No questions needed. Pick a list and every song plays for 2–3 minutes, best part included — sound only, no video. Prefer just the best part? Switch in the player. <b id="listsTotal"></b></p>
       <div id="savedBox"></div><div id="historyBox"></div><div id="listsBox"></div>
     </div>
   </section>
@@ -5499,11 +5502,12 @@ var KINDS=[["club","Club","Only full-energy bangers — item songs, DJ remixes"]
 var STAGES=[["warming","Just starting","Guests are still coming"],["peak","Full swing","Everyone is dancing"],["winding","Slowing down","The party is ending"],["background","In the background","Music while people talk"]];
 var SIZES=[["justus","Small group","2–5 people"],["house","Home party","10–20 people"],["big","Big party","20–50 people"],["venue","Very big party","50+ people"]];
 
-var state={step:1,langs:[],kinds:[],artists:[],stage:null,size:null,set:[],current:0,shuffle:false,fullMode:false,playing:false,setsPlayed:0,currentList:null,artistQuery:"",transStyle:"AUTO",energyBias:0,timerMin:30,djMode:"auto",lights:false,setSource:null};
+var state={step:1,langs:[],kinds:[],artists:[],stage:null,size:null,set:[],current:0,shuffle:false,fullMode:false,playing:false,setsPlayed:0,currentList:null,artistQuery:"",transStyle:"AUTO",energyBias:0,timerMin:30,djMode:"auto",playLen:"long",lights:false,setSource:null};
 var store={data:{likes:{},plays:{},skips:{},saved:[],history:[],energyAdj:{}},
  load:function(){try{var d=localStorage.getItem("cosmo-party-v1");if(d)this.data=JSON.parse(d);}catch(e){}},
  save:function(){try{localStorage.setItem("cosmo-party-v1",JSON.stringify(this.data));}catch(e){}}};
 store.load();
+if(store.data.playLen==="best"||store.data.playLen==="long")state.playLen=store.data.playLen;
 if(!store.data.energyAdj)store.data.energyAdj={};
 if(!store.data.likes)store.data.likes={};if(!store.data.skips)store.data.skips={};if(!store.data.plays)store.data.plays={};if(!store.data.saved)store.data.saved=[];if(!store.data.history)store.data.history=[];
 var HOOK_LEN=80;
@@ -5512,6 +5516,29 @@ var HOOK_LEN=80;
 function $(id){return document.getElementById(id);}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
 function fmt(sec){sec=Math.max(0,Math.round(sec||0));var m=Math.floor(sec/60),s=sec%60;return m+":"+(s<10?"0":"")+s;}
+/* Gaana kitna bajega: default LONG (2-3 minute, best part samet) taaki
+   naya load / ad ka mauka baar-baar na aaye. BEST = sirf chorus ~1 min,
+   alag option. Opening gaana 0 se shuru hota hai, end wahi long wala. */
+function isLong(){return state.playLen!=="best";}
+function segStartFor(s){
+  if(!s)return 0;
+  if(!isLong())return s.hook;
+  if(s.dur<=175)return 0; /* chhota gaana pura */
+  var start=Math.max(0,s.hook-35);
+  var end=Math.min(s.dur-2,start+155);
+  if(end-start<135)start=Math.max(0,end-155);
+  return Math.round(start);
+}
+function segEndFor(s){
+  if(!s)return 0;
+  if(!isLong())return s.hookEnd;
+  var start=segStartFor(s);
+  var end=Math.min(s.dur-2,start+155);
+  if(end<s.hookEnd)end=Math.min(s.dur-2,s.hookEnd); /* pura chorus hamesha */
+  if(end-start<110&&s.dur-2>end)end=Math.min(s.dur-2,start+135);
+  return Math.round(end);
+}
+function playLenLabel(){return isLong()?"Long songs (2–3 min each)":"Best part only (~1 min each)";}
 function labelOf(list,val){for(var i=0;i<list.length;i++)if(list[i][0]===val)return list[i][1];return val;}
 function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("show");},2600);}
 function show(view){
@@ -5527,7 +5554,7 @@ function yearTxt(s){return s.year?" · "+s.year:"";}
 function shuffleArr(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
 
 /* rotating headline */
-var headlines=["Start the music.","Songs that keep people dancing.","No silence between songs.","Straight to the best part of every song."];
+var headlines=["Start the music.","Songs that keep people dancing.","No silence between songs.","Long songs, best part included."];
 var hIdx=0;setInterval(function(){hIdx=(hIdx+1)%headlines.length;$("rotator").textContent=headlines[hIdx];},3200);
 
 /* ============ WIZARD ============ */
@@ -5591,7 +5618,8 @@ function renderWizard(){
     var isCustom=!timerOpts.some(function(t){return t[0]===state.timerMin;});
     html+='<div class="timer-row"><span class="tlabel">How long should the music play?</span>'+timerOpts.map(function(t){return '<button class="tchip'+(state.timerMin===t[0]?" on":"")+'" data-timer="'+t[0]+'">'+t[1]+'</button>';}).join("");
     html+='<span class="timer-custom"><input id="timerCustom" type="number" min="5" max="600" step="5" placeholder="Your minutes" value="'+(isCustom?state.timerMin:"")+'" aria-label="Type your own minutes"><button class="tchip'+(isCustom?" on":"")+'" id="timerCustomBtn">Use this</button></span>';
-    html+='<span class="timer-note">Music for '+timerLabel()+' — roughly '+state.timerMin+' songs, each playing its best part for about a minute.</span></div>';
+    html+='<span class="timer-note">Music for '+timerLabel()+' — roughly '+(isLong()?Math.max(6,Math.round(state.timerMin/2.5)):state.timerMin)+' songs, '+(isLong()?'each playing 2–3 minutes, best part included. Longer songs mean far fewer YouTube ads.':'each playing its best part for about a minute.')+'</span></div>';
+    html+='<div class="mode-row"><span class="tlabel">How much of each song?</span><button class="modebtn'+(isLong()?' on':'')+'" data-wizlen="long">Long songs<small>2–3 minutes each, best part included. Fewer song changes, far fewer ads.</small></button><button class="modebtn'+(!isLong()?' on':'')+'" data-wizlen="best">Best part only<small>About a minute of each song — fast, chorus to chorus.</small></button></div>';
     html+=''+tilesHTML(SIZES,state.size?[state.size]:[],"size");
     html+='<div class="wiz-nav"><button class="btn btn-outline" id="wizBack">← Back</button><span></span></div>';
   }
@@ -5600,6 +5628,7 @@ function renderWizard(){
   box.querySelectorAll("[data-lang]").forEach(function(b){b.onclick=function(){toggle(state.langs,b.getAttribute("data-lang"));renderWizard();};});
   box.querySelectorAll("[data-kind]").forEach(function(b){b.onclick=function(){toggle(state.kinds,b.getAttribute("data-kind"));renderWizard();};});
   box.querySelectorAll("[data-stage]").forEach(function(b){b.onclick=function(){state.stage=b.getAttribute("data-stage");state.step=5;renderWizard();scrollWizard();};});
+  box.querySelectorAll("[data-wizlen]").forEach(function(b){b.onclick=function(){setPlayLen(b.getAttribute("data-wizlen"));renderWizard();};});
   box.querySelectorAll("[data-wizmode]").forEach(function(b){b.onclick=function(){state.djMode=b.getAttribute("data-wizmode");renderModeUI();renderWizard();};});
   box.querySelectorAll("[data-timer]").forEach(function(b){b.onclick=function(){state.timerMin=+b.getAttribute("data-timer");renderWizard();};});
   var tcBtn=$("timerCustomBtn"),tcIn=$("timerCustom");
@@ -5657,6 +5686,33 @@ function renderModeUI(){
   var xf=$("xfader");
   if(xf)xf.title=isManual()?"Manual DJ: pull the crossfader towards B and the next song will mix in":"Auto DJ: the crossfader will move by itself when songs change";
 }
+function renderLenUI(){
+  var row=$("lenRow");if(!row)return;
+  row.querySelectorAll("[data-len]").forEach(function(b){
+    b.classList.toggle("on",b.getAttribute("data-len")===state.playLen);
+  });
+}
+function setPlayLen(m){
+  if(m!=="long"&&m!=="best")return;
+  if(state.playLen===m){renderLenUI();return;}
+  state.playLen=m;store.data.playLen=m;store.save();renderLenUI();renderSelBars();
+  /* standby cue naye segment par: clean deck ko muted re-cue karo,
+     ad burn wala deck chhedo mat (woh clean hote hi cue hoga) */
+  if(plannedNext>=0&&standbyFor===plannedNext&&deckSong[1-active]===plannedNext&&state.set[plannedNext]&&deckYt[1-active]===state.set[plannedNext].yt){
+    var nxt=state.set[plannedNext],pst=styleFor(nxt);
+    standbyLead=pst.inLead||0;
+    deckCueAt[1-active]=Math.max(0,incomingStart(nxt,pst)-1);
+    if(deckClean[1-active]&&standbyCued&&playerReady[1-active]){
+      try{players[1-active].seekTo(deckCueAt[1-active],true);players[1-active].pauseVideo();}catch(e){}
+      muteDeck(1-active);
+    }
+  }
+  updateTransNext();updateWaveSegLabel();drawWaveforms();
+  var cur=state.set[state.current];
+  if(cur)updateNowUI(cur);
+  toast(isLong()?"Long songs: 2–3 minutes each, best part included. Fewer changes, far fewer ads."
+                 :"Best part only: about a minute of each song, chorus to chorus.");
+}
 function setDjMode(m){
   if(state.djMode===m){renderModeUI();return;}
   state.djMode=m;renderModeUI();renderSelBars();updateTransNext();updateWaveSegLabel();
@@ -5682,6 +5738,7 @@ function selectionChipsHTML(onlyChosen){
     chip("Right now",state.stage?labelOf(STAGES,state.stage):null,state.stage==="peak");
     chip("People",state.size?labelOf(SIZES,state.size):null);
     chip("Music for",onlyChosen&&state.step<5?null:timerLabel());
+    chip("Each song",isLong()?"2–3 min":"Best part");
   }
   if(!chips.length)return "";
   return '<span class="selbar-label">YOU SELECTED</span>'+chips.join("");
@@ -5790,7 +5847,7 @@ function generateSet(){
   var info=selectionPool(),pool=info.pool;
   var energyTarget={warming:5,peak:8,winding:5,background:3}[state.stage]||6;
   var mainTarget={justus:3,house:4,big:5,venue:5}[state.size]||4;
-  var wantCount=Math.max(8,Math.round(state.timerMin||30)); /* best part ~1 min, utne hi gaane */
+  var wantCount=isLong()?Math.max(6,Math.round((state.timerMin||30)/2.5)):Math.max(8,Math.round(state.timerMin||30)); /* long ~2.5 min/gaana, best ~1 min */
   wantCount=Math.min(wantCount,pool.length);
   for(var attempt=0;attempt<5;attempt++){
     var scored=pool.map(function(s){
@@ -5926,7 +5983,7 @@ function harmonicOrder(picked){
 function buildSet(){
   state.setSource=null;renderSelBars();
   show("building");
-  $("buildingSummary").textContent=summaryText()+" — "+timerLabel()+" of music, "+modeLabel()+", and every song starts at its best part.";
+  $("buildingSummary").textContent=summaryText()+" — "+timerLabel()+" of music, "+modeLabel()+", "+(isLong()?"2–3 minutes of every song, best part included.":"every song at its best part.");
   setTimeout(function(){
     state.set=generateSet();state.current=0;
     renderReview();show("review");
@@ -5937,8 +5994,9 @@ function renderReview(){
   var info=selectionPool();
   var note=info.clubKindSel?" Club means only full-energy bangers — item songs, DJ remixes and party anthems. Lighter dance songs stay in Party."
     :(info.floorKind||info.wantPeak)?" Slow love songs are not in this list — only high-energy songs.":"";
-  var short=state.set.length<12?" Only this many songs fit your choices. A short list is better than wrong songs.":"";
-  $("reviewSummary").innerHTML=esc(summaryText())+" — <b>"+state.set.length+" songs</b>. Each one starts at its best part."+note+short+" Tap × on any song you do not want.";
+  var short=state.set.length<6?" Only this many songs fit your choices. A short list is better than wrong songs.":"";
+  $("reviewSummary").innerHTML=esc(summaryText())+" — <b>"+state.set.length+" songs</b>. "+(isLong()?"Each one plays 2–3 minutes, best part included.":"Each one starts at its best part.")+note+short+" Tap × on any song you do not want.";
+  warmUpSet(); /* pehle do gaane muted load — ad party se pehle khatm */
   $("reviewList").innerHTML=state.set.map(function(s,i){
     return '<div class="songrow"><span class="idx">'+(i+1)+'</span><div class="meta"><div class="stitle">'+esc(s.title)+'</div><div class="sartist">'+esc(s.artist)+yearTxt(s)+'</div></div><span class="dur">'+fmt(s.dur)+'<small>'+bpmKey(s)+'</small></span><button class="remove" data-remove="'+i+'" aria-label="Remove '+esc(s.title)+'">✕</button></div>';
   }).join("");
@@ -5987,74 +6045,240 @@ var deckSong=[-1,-1]; /* har player par asal me kaun sa set-index loaded hai —
    - Transition ke beech ad aaye to jo deck saaf hai wahi bajega.
    - Ad wala gaana is set me dobara nahi aayega (badSongs). */
 var deckLoadedAt=[0,0],badSongs={},adHits=[0,0],adBusy=false;
-function deckLooksLikeAd(i){
-  if(!playerReady[i]||!players[i])return false;
-  var idx=deckSong[i];if(idx<0)return false;
-  var song=state.set[idx];if(!song||!song.yt)return false;
-  if(Date.now()-deckLoadedAt[i]<3000)return false; /* load hone ka time do */
-  var p=players[i];
-  try{
-    var st=p.getPlayerState?p.getPlayerState():-1;
-    if(window.YT&&st!==YT.PlayerState.PLAYING&&st!==YT.PlayerState.BUFFERING)return false;
-    var vd=p.getVideoData?p.getVideoData():null;
-    if(vd&&vd.video_id&&vd.video_id!==song.yt)return true; /* id badla = ad */
-    var pd=p.getDuration?p.getDuration():0;
-    if(pd>0&&song.dur>90&&pd<song.dur-30&&pd<100)return true; /* lambai bahut alag = ad */
-  }catch(e){}
+/* ===== AD ENGINE v2 (2026-12-29, Ved: "bohot ads hai, koi song sun hi
+   nahi pa raha" — purana guard asal me fail tha) =====
+   Purani galtiyaan: (1) naya gaana full volume par load hota tha, ad
+   pehle 3 second sunai deta tha; (2) standby deck ad par PAUSE ho jata
+   tha, transition par wahi ad full volume me resume hota tha; (3) har
+   ~50s me naya load = baar-baar ad; (4) ad par agla gaana load karna
+   ek aur ad bulata tha.
+   Naya niyam, pakka: koi bhi deck tab tak awaaz nahi dega jab tak
+   verify na ho jaye ki asal gaana hai (video id + lambai + title +
+   time, har 200ms). Har load muted shuru hota hai. Standby gaana
+   muted bajta rehta hai — ad aaya to woh background me muted khatm
+   hoga, phir gaana cue par pause. Party shuru hone se pehle pehle do
+   gaane review screen par hi muted pre-roll ho jate hain. Ad playing
+   deck par aaye to turant mute; dusra deck clean hai to turant wahi,
+   nahi to ad muted khatm hone ka wait — naya load karke dusra ad
+   kabhi nahi bulayenge. Sach: YouTube ka ad hum hata nahi sakte,
+   sirf sunaai dene se rok sakte hain. Premium = ad hi nahi. */
+var deckClean=[false,false],deckPrevId=["",""],deckExpected=[0,0],deckYt=["",""],deckLastT=[0,0],
+    deckAdSince=[0,0],deckHold=[false,false],deckCueAt=[0,0],
+    deckWarm=[false,false],deckSeekAt=[0,0],warmupPending=false,
+    pendingIdx=-1,adPollTimer=null,adNoteAt=0;
+function muteDeck(i){
+  if(!playerReady[i]||!players[i])return;
+  try{players[i].setVolume(0);}catch(e){}
+  try{if(players[i].mute)players[i].mute();}catch(e){}
+}
+function unmuteDeck(i,vol){
+  if(!playerReady[i]||!players[i])return;
+  try{if(players[i].unMute)players[i].unMute();}catch(e){}
+  try{players[i].setVolume(Math.max(0,Math.min(100,Math.round(vol))));}catch(e){}
+}
+function deckSongObj(i){var idx=deckSong[i];return idx>=0?state.set[idx]:null;}
+function titleLooksRight(song,vdTitle){
+  if(!vdTitle)return true; /* title khali = saboot nahi */
+  var t=vdTitle.toLowerCase();
+  var words=(song.title+" "+song.artist).toLowerCase().split(/[^a-z0-9]+/);
+  for(var i=0;i<words.length;i++){
+    var w=words[i];
+    if(w.length>=3&&t.indexOf(w)>=0)return true;
+  }
   return false;
 }
+/* "clean" = asal gaana pakka, "ad" = ad pakka, "wait" = abhi pata nahi
+   (metadata purana / load ho raha hai). Awaaz sirf clean par khulegi. */
+function verifyDeck(i){
+  if(!playerReady[i]||!players[i])return "wait";
+  var song=deckSongObj(i);if(!song||!song.yt)return "wait";
+  var p=players[i],vd=null,id="",pd=0,t=0,st=-1;
+  try{vd=p.getVideoData?p.getVideoData():null;}catch(e){}
+  try{pd=p.getDuration?p.getDuration():0;}catch(e){}
+  try{t=p.getCurrentTime?p.getCurrentTime():0;}catch(e){}
+  try{st=p.getPlayerState?p.getPlayerState():-1;}catch(e){}
+  if(vd&&vd.video_id)id=vd.video_id;
+  var age=Date.now()-deckLoadedAt[i];
+  if(id&&id!==song.yt){
+    if(age<600)return "wait"; /* metadata badal raha hai, awaaz band hi hai */
+    if(id===deckPrevId[i]&&age<8000)return "wait"; /* purane gaane ka metadata */
+    return "ad"; /* id catalogue se alag = ad */
+  }
+  if(id===song.yt){
+    var durTol=Math.max(18,song.dur*0.10);
+    var durOk=pd>0&&Math.abs(pd-song.dur)<=durTol;
+    var durAd=pd>0&&pd<75&&song.dur>130;
+    var titleBad=!titleLooksRight(song,vd&&vd.title);
+    /* load startSeconds par tha par time shuru me atka hai = pre-roll ad
+       (ad ke time par getCurrentTime ad ka time deta hai) */
+    var timeBad=!deckClean[i]&&deckExpected[i]>25&&t<deckExpected[i]-25&&age>1500&&
+      (!window.YT||st===YT.PlayerState.PLAYING||st===YT.PlayerState.BUFFERING);
+    if(durAd&&(titleBad||timeBad))return "ad";
+    if(timeBad&&pd>0&&!durOk)return "ad";
+    if(titleBad&&pd>0&&!durOk&&Math.abs(pd-song.dur)>35)return "ad";
+    if(durOk&&!timeBad)return "clean";
+    if(pd>0&&Math.abs(pd-song.dur)<=35&&!titleBad&&!timeBad)return "clean";
+    if(age>9000&&!durAd&&!timeBad)return "clean"; /* metadata kabhi saaf nahi aata, gaana atka na rahe */
+    return "wait";
+  }
+  return "wait";
+}
+function deckLooksLikeAd(i){return verifyDeck(i)==="ad";}
 function adNote(msg){
   $("playerNote").textContent=msg;
   showTransLabel("AD MUTED — MUSIC KEEPS PLAYING",true);
-  toast(msg);
+  if(Date.now()-adNoteAt>4000){adNoteAt=Date.now();toast(msg);}
+}
+function loadDeck(i,idx,startAt,hold){
+  var song=state.set[idx];if(!song||!song.yt||!playerReady[i])return false;
+  var p=players[i];
+  try{var vd=p.getVideoData&&p.getVideoData();deckPrevId[i]=(vd&&vd.video_id)||"";}catch(e){deckPrevId[i]="";}
+  if(deckPrevId[i]===song.yt)deckPrevId[i]="";
+  deckSong[i]=idx;deckYt[i]=song.yt;deckClean[i]=false;deckExpected[i]=startAt;deckLastT[i]=0;
+  deckLoadedAt[i]=Date.now();deckAdSince[i]=0;adHits[i]=0;
+  deckHold[i]=!!hold;deckSeekAt[i]=0;
+  muteDeck(i); /* awaaz band pehle, load baad me — ad sunai nahi dega */
+  p.loadVideoById({videoId:song.yt,startSeconds:Math.max(0,startAt)});
+  try{p.playVideo();}catch(e){}
+  ensureAdPoll();
+  return true;
+}
+/* seek bhi ad bula sakta hai: muted seek, clean verify par awaaz wapas */
+var deckNoteAfter=["",""];
+function guardSeek(i,t){
+  if(!playerReady[i]||!players[i])return;
+  deckExpected[i]=t;deckHold[i]=true;deckSeekAt[i]=Date.now();deckClean[i]=false;deckLoadedAt[i]=Date.now();
+  if(i===active)pendingIdx=-1;
+  muteDeck(i);
+  try{players[i].seekTo(t,true);players[i].playVideo();}catch(e){}
+  ensureAdPoll();
 }
 function handleAd(i){
-  if(adBusy)return;adBusy=true;
-  setTimeout(function(){adBusy=false;},1500);
-  var idx=deckSong[i];
-  if(idx>=0)badSongs[idx]=1;
-  try{players[i].setVolume(0);}catch(e){} /* ad kabhi sunai nahi dega */
+  muteDeck(i); /* pehli pakad par hi mute, har haal me */
   if(fade.on&&i===fade.to){
-    /* incoming deck par ad: purana gaana bajta rahe, agla saaf gaana lao */
-    var badIdx=fade.idx;cancelFade();standbyBad=badIdx;
-    adNote("An ad came in on the next song — we muted it. This song keeps playing and another song is coming.");
-    plannedNext=computeNext();updateTransNext();setTimeout(planAndPreload,300);
+    /* incoming par ad: purana gaana bajta rahe, incoming muted ad
+       khatm kare, clean hote hi mix apne aap ho jayega */
+    var badIdx=fade.idx;cancelFade(true);
+    standbyFor=badIdx;standbyCued=false;standbyRolling=false;pendingIdx=badIdx;
+    adNote("YouTube put an ad on the next song — it is muted and finishing in the background. This song keeps playing, then we mix.");
     return;
   }
   if(fade.on&&i===fade.from){
-    /* outgoing par ad: mix turant pura karo, naya gaana full volume */
     adNote("An ad came in — we muted it and finished the mix. The next song is playing.");
     fade.start=performance.now()-fade.dur+250;
     return;
   }
   if(i===active){
-    var nxt=computeNext();
-    adNote("An ad came in — we muted it and moved to the next song. The party does not stop.");
-    if(nxt>=0){plannedNext=nxt;transitionTo(nxt,fastPlanFor(state.set[nxt]));}
-    else endOfSet();
+    deckHold[i]=true; /* ad khatm hote hi gaana wahi se awaaz ke saath */
+    var other=1-active;
+    if(plannedNext>=0&&standbyFor===plannedNext&&deckClean[other]&&!isManual()){
+      adNote("An ad came in — muted. The next song is ready, so we are mixing into it now.");
+      transitionTo(plannedNext,fastPlanFor(state.set[plannedNext]));
+    }else{
+      adNote("YouTube put an ad on this song — it is muted. Your song starts the moment the ad ends.");
+    }
     return;
   }
-  /* standby deck par ad: woh gaana chhodo, dusra preload karo */
-  standbyBad=standbyFor;standbyFor=-1;standbyCued=false;standbyRolling=false;
-  silenceDeck(i,true);deckSong[i]=-1;
-  plannedNext=computeNext();updateTransNext();setTimeout(planAndPreload,300);
+  /* standby par ad: gaana chhodo mat, naya load mat karo (dusra ad
+     aayega). Muted bajne do, ad khatm, gaana cue ho jayega. */
+  if(state.playing)adNote("YouTube put an ad on the next song — it is muted and finishing in the background. This song keeps playing.");
+}
+function ensureAdPoll(){
+  if(adPollTimer)return;
+  adPollTimer=setInterval(adWatchdog,200); /* har 200ms pakdo */
 }
 function adWatchdog(){
-  if(!state.playing)return;
   for(var i=0;i<2;i++){
-    if(deckSong[i]<0)continue;
-    if(i!==active&&!fade.on&&!manualMix&&standbyFor<0)continue;
-    if(deckLooksLikeAd(i)){
-      try{players[i].setVolume(0);}catch(e){} /* pehli pakad par hi mute */
+    if(deckSong[i]<0||!playerReady[i])continue;
+    var song=deckSongObj(i);if(!song)continue;
+    var v=verifyDeck(i);
+    if(v==="ad"){
+      muteDeck(i);deckClean[i]=false;
+      if(!deckAdSince[i]){
+        deckAdSince[i]=Date.now();
+        if(i===active&&!deckHold[i]&&deckLastT[i]>0)deckExpected[i]=deckLastT[i];
+      }
       adHits[i]++;
-      if(adHits[i]>=2){adHits[i]=0;handleAd(i);return;}
-    }else adHits[i]=0;
+      if(adHits[i]===2)handleAd(i); /* 400ms pakka, phir action; mute pehle hi ho gaya */
+      /* ad 45s se lamba (ad pod): standby gaana badlo, active par agla */
+      if(Date.now()-deckAdSince[i]>45000){
+        deckAdSince[i]=0;adHits[i]=0;
+        if(i!==active&&!fade.on){
+          standbyBad=standbyFor;standbyFor=-1;standbyCued=false;standbyRolling=false;
+          silenceDeck(i,true);deckSong[i]=-1;deckClean[i]=false;
+          plannedNext=computeNext();updateTransNext();setTimeout(planAndPreload,300);
+        }else if(i===active&&!fade.on&&state.playing){
+          var nxt=computeNext();
+          if(nxt>=0){plannedNext=nxt;transitionTo(nxt,fastPlanFor(state.set[nxt]));}
+          else endOfSet();
+        }
+      }
+      continue;
+    }
+    if(v!=="clean")continue;
+    adHits[i]=0;deckAdSince[i]=0;
+    var wasClean=deckClean[i];deckClean[i]=true;
+    var p=players[i],t=0;
+    try{t=p.getCurrentTime?p.getCurrentTime():0;}catch(e){}
+    if(t>0)deckLastT[i]=t;
+    if(i===active&&!fade.on){
+      if(deckWarm[i]&&!state.playing){
+        /* party se pehle pre-roll ho gaya: shuruaat par cue karke roko */
+        deckWarm[i]=false;deckHold[i]=false;
+        try{p.seekTo(deckExpected[i],true);p.pauseVideo();}catch(e){}
+        muteDeck(i);
+      }else if(deckHold[i]&&state.playing){
+        /* muted wait khatm: jagah sahi hai to awaaz kholo, drift ho gaya
+           ho (warmup me gaana aage badh gaya) to pehle wapas cue par */
+        if(Math.abs(t-deckExpected[i])>5&&Date.now()-deckSeekAt[i]>900&&deckSeekAt[i]===0){
+          deckSeekAt[i]=Date.now();
+          try{p.seekTo(deckExpected[i],true);p.playVideo();}catch(e){}
+        }else if(Date.now()-deckSeekAt[i]>500||Math.abs(t-deckExpected[i])<=5){
+          deckHold[i]=false;deckSeekAt[i]=0;deckWarm[i]=false;
+          unmuteDeck(i,100*(song.gainTrim||1));
+          if(deckNoteAfter[i]){$("playerNote").textContent=deckNoteAfter[i];deckNoteAfter[i]="";}
+          else if(!wasClean)$("playerNote").textContent=isLong()?"Playing — 2–3 minutes of this song, best part included. The next song is already loading quietly, so its ad (if any) finishes muted.":"Playing the best part. The next song is already loading quietly, so its ad (if any) finishes muted.";
+        }
+      }
+    }else if(i!==active&&!fade.on&&!manualMix&&standbyFor===deckSong[i]&&!standbyRolling&&!standbyCued){
+      /* standby clean: cue par pause. Ab transition par ad nahi aayega,
+         kyunki ad pehle hi muted khatm ho chuka hai. */
+      standbyCued=true;
+      try{p.seekTo(deckCueAt[i],true);p.pauseVideo();}catch(e){}
+      muteDeck(i);
+      if(pendingIdx===standbyFor&&state.playing&&!isManual()){
+        var go=pendingIdx;pendingIdx=-1;
+        transitionTo(go,styleFor(state.set[go]));
+      }
+    }
+  }
+}
+/* Set shuru hone se pehle dono deck muted pre-roll: pehla gaana Deck A
+   par, dusra Deck B par. Review/list screen par hi chal jata hai, taaki
+   Play dabate time ad pehle hi khatm ho chuka ho. */
+function warmUpSet(){
+  if(!state.set.length)return;
+  loadYT();ensureAdPoll();
+  if(!playerReady[0]||!playerReady[1]){warmupPending=true;return;}
+  warmupPending=false;
+  if(state.playing||fade.on)return;
+  var first=state.set[0];
+  if(first&&first.yt&&!(deckSong[active]===0&&deckYt[active]===first.yt)){
+    deckWarm[active]=true;deckCueAt[active]=0;
+    loadDeck(active,0,0,true);
+  }
+  var second=state.set[1];
+  if(second&&second.yt&&!(deckSong[1-active]===1&&deckYt[1-active]===second.yt)){
+    plannedNext=1;standbyFor=1;standbyCued=false;standbyRolling=false;
+    var pst=styleFor(second);standbyLead=pst.inLead||0;
+    deckCueAt[1-active]=Math.max(0,incomingStart(second,pst)-1);
+    loadDeck(1-active,1,deckCueAt[1-active],false);
   }
 }
 var manualMix=false; /* Manual DJ: user crossfader kheench raha hai, dono deck uske haath me */
 function silenceDeck(i,stop){
   if(!playerReady[i]||!players[i])return;
-  try{players[i].setVolume(0);}catch(e){}
+  muteDeck(i);
   try{if(stop&&players[i].stopVideo)players[i].stopVideo();else if(players[i].pauseVideo)players[i].pauseVideo();}catch(e){}
 }
 /* ===== TRANSITION PLANNER (2026-12-29, Ved: "ek hi tarika, bahut dheere") =====
@@ -6141,7 +6365,7 @@ function transDesc(cur,nxt,st){
   return st.name+(st.bars?" · "+st.bars+(st.bars>1?" bars":" bar"):"")+" · "+(st.ms/1000).toFixed(st.ms<1000?2:1)+"s · "+bpmTxt(cur)+"\u2192"+bpmTxt(nxt);
 }
 function incomingStart(song,plan){
-  return Math.max(0,song.hook-(plan.inLead||0));
+  return Math.max(0,segStartFor(song)-(plan.inLead||0));
 }
 function showTransLabel(text,live){
   var el=$("transLabel");if(!el)return;
@@ -6172,7 +6396,8 @@ function onYouTubeIframeAPIReady(){
     players[i]=new YT.Player(el,{height:"1",width:"1",
       playerVars:{playsinline:1,controls:0,disablekb:1,rel:0,modestbranding:1},
       events:{
-        onReady:function(){playerReady[i]=true;players[i].setVolume(i===active?100:0);
+        onReady:function(){playerReady[i]=true;muteDeck(i);
+          if(playerReady[0]&&playerReady[1]&&warmupPending)warmUpSet();
           if(i===active&&pendingPlay){pendingPlay=false;playCurrent(state.fullMode?0:null);}},
         onStateChange:function(e){onYTState(i,e);},
         onError:function(){onYTError(i);}
@@ -6181,19 +6406,28 @@ function onYouTubeIframeAPIReady(){
 }
 function onYTState(i,e){
   if(i!==active&&!(fade.on&&i===fade.to)&&!manualMix){
-    /* standby preload: volume 0 + pause, kabhi sunai nahi dega */
-    if(e.data===YT.PlayerState.PLAYING){
-      players[i].setVolume(0);
-      if(deckLooksLikeAd(i)){handleAd(i);return;}
-      players[i].pauseVideo();
-      var s=state.set[standbyFor];
-      if(s&&standbyFor>=0&&!standbyRolling){var pst=styleFor(s);standbyLead=pst.inLead||0;players[i].seekTo(Math.max(0,incomingStart(s,pst)-1),true);standbyCued=true;}
+    /* standby preload muted bajta rahega: ad aaya hai to woh yahin
+       muted khatm hoga, gaana clean verify hote hi cue par pause
+       (adWatchdog). Ad par pause karna hi purani galti thi — wahi ad
+       transition par full volume me resume hota tha. */
+    muteDeck(i);
+    if(e.data===YT.PlayerState.PLAYING&&standbyCued&&!standbyRolling){
+      players[i].pauseVideo(); /* cue ho chuka gaana aage na badhe */
+    }
+    if(e.data===YT.PlayerState.ENDED&&standbyFor>=0&&deckClean[i]){
+      standbyCued=true;
+      try{players[i].seekTo(deckCueAt[i],true);players[i].pauseVideo();}catch(err){}
     }
     return;
   }
   if(e.data===YT.PlayerState.PLAYING){state.playing=true;errStreak=0;updatePlayUI();}
   if(e.data===YT.PlayerState.PAUSED&&!fade.on){state.playing=false;updatePlayUI();}
-  if(e.data===YT.PlayerState.ENDED&&!fade.on){advance(true);}
+  if(e.data===YT.PlayerState.ENDED&&!fade.on){
+    if(!deckClean[i]&&deckHold[i]){ /* ad khatm, gaana shuru nahi hua: wahi gaana muted phir chalao, agla load karke dusra ad mat bulao */
+      guardSeek(i,deckExpected[i]);return;
+    }
+    advance(true);
+  }
 }
 function onYTError(i){
   if(fade.on&&i===fade.to){ /* incoming died mid-transition: skip past it */
@@ -6204,7 +6438,7 @@ function onYTError(i){
     else endOfSet();
     return;
   }
-  if(i!==active){standbyBad=standbyFor;standbyFor=-1;standbyCued=false;return;}
+  if(i!==active){standbyBad=standbyFor;standbyFor=-1;standbyCued=false;deckClean[i]=false;return;}
   errStreak++;
   var s=state.set[state.current];
   toast("“"+(s?s.title:"Song")+"” would not play — here is the next one.");
@@ -6227,13 +6461,12 @@ function planAndPreload(){
   plannedNext=computeNext();updateTransNext();
   if(plannedNext<0||!playerReady[1-active])return;
   var s=state.set[plannedNext];
-  if(!s||!s.yt||standbyFor===plannedNext)return;
+  if(!s||!s.yt)return;
+  if(deckSong[1-active]===plannedNext&&deckYt[1-active]===s.yt){standbyFor=plannedNext;ensureAdPoll();return;}
   standbyFor=plannedNext;standbyCued=false;standbyRolling=false;
-  deckSong[1-active]=plannedNext;
-  var p=stdP();p.setVolume(0);if(p.pauseVideo)p.pauseVideo();
-  deckLoadedAt[1-active]=Date.now();
   var pst=styleFor(s);standbyLead=pst.inLead||0;
-  p.loadVideoById({videoId:s.yt,startSeconds:Math.max(0,incomingStart(s,pst)-1)});
+  deckCueAt[1-active]=Math.max(0,incomingStart(s,pst)-1);
+  loadDeck(1-active,plannedNext,deckCueAt[1-active],false); /* muted: ad yahin khatm hoga */
 }
 function energyMeterHTML(s){
   var e=effEnergy10(s);
@@ -6249,7 +6482,7 @@ function updateNowUI(s){
   $("nowMeta").textContent=bpmKey(s)+" · Energy "+(effEnergy10(s)==null?"—":Math.round(effEnergy10(s)*10)/10)+"/10"+(s.energyVerified?"":" (approx.)");
   var dm=$("deckAMeta");if(dm)dm.textContent=bpmKey(s);
   var em=$("energyA");if(em)em.innerHTML=energyMeterHTML(s);
-  var cue=$("cueA");if(cue)cue.textContent="CUE IN "+fmt(s.hook)+" · MIX OUT "+fmt(s.hookEnd);
+  var cue=$("cueA");if(cue)cue.textContent="PLAYS "+fmt(segStartFor(s))+" → "+fmt(segEndFor(s))+" · BEST PART "+fmt(s.hook);
   var disc=$("disc");if(disc)disc.style.animationDuration=Math.max(2.2,240/(s.bpm||100))+"s";
   var lb=$("likeBtn");if(lb){var liked=!!store.data.likes[s.id];lb.textContent=liked?"♥ Liked":"♡ Like";lb.classList.toggle("on",liked);}
   if(state.lights)setLightsBeat(s);
@@ -6281,7 +6514,7 @@ function recordHistory(s){
 function markSkip(){
   var s=state.set[state.current];if(!s||!state.playing)return;
   var t=(playerReady[active]&&curP().getCurrentTime)?(curP().getCurrentTime()||0):0;
-  if(t<s.hook+35){
+  if(t<segStartFor(s)+40){
     store.data.skips[s.id]=(store.data.skips[s.id]||0)+1;
     store.data.energyAdj[s.id]=Math.max(-3,(store.data.energyAdj[s.id]||0)-1);
     store.save();
@@ -6306,31 +6539,48 @@ function startPlayer(fromIndex){
   if(!state.set.length){toast("Your list is empty. Pick some songs first.");return;}
   state.current=fromIndex||0;state.fullMode=false;$("fullBtn").classList.remove("on");
   state.openingPending=(state.current===0); /* pehla gaana shuruaat se, intro ke saath */
-  loadYT();show("player");renderSelBars();renderModeUI();renderQueue();playCurrent(null);startTimer();startWaveLoop();
+  pendingIdx=-1;loadYT();ensureAdPoll();show("player");renderLenUI();renderSelBars();renderModeUI();renderQueue();playCurrent(null);startTimer();startWaveLoop();
   var s0=state.set[state.current];if(s0)recordHistory(s0);
 }
 function playCurrent(startAt){
   var s=state.set[state.current];if(!s)return;
-  clearMixSchedule();cancelFade();
-  silenceDeck(1-active,true); /* peeche wala deck band — jo dikhe wahi baje */
-  deckSong[active]=state.current;deckSong[1-active]=-1;
-  standbyFor=-1;standbyCued=false;standbyRolling=false;
-  setXfader(0);
+  clearMixSchedule();cancelFade();pendingIdx=-1;
   plannedNext=computeNext();
+  /* standby warmup/preload bacha kar rakho — wahi ad pehle khatm kar chuka hai */
+  var other=1-active,keepStandby=(plannedNext>=0&&deckSong[other]===plannedNext&&state.set[plannedNext]&&deckYt[other]===state.set[plannedNext].yt);
+  if(keepStandby){standbyFor=plannedNext;}
+  else{silenceDeck(other,true);deckSong[other]=-1;deckClean[other]=false;standbyFor=-1;standbyCued=false;standbyRolling=false;}
+  setXfader(0);
   updateNowUI(s);updateTransNext();
   var opening=!!state.openingPending&&startAt==null&&!state.fullMode;
-  state.openingPending=false;
-  var at=startAt!=null?startAt:(opening?0:s.hook); /* opening: seedha chorus nahi, intro se */
+  state.openingPending=false;deckWarm[active]=false;
+  var at=startAt!=null?startAt:(opening?0:segStartFor(s));
   $("elapsed").textContent=fmt(at);$("seek").value=s.dur?(at/s.dur*100):0;
   if(!s.yt){toast("“"+s.title+"” has no sound version — here is the next one.");setTimeout(function(){advance(true);},1100);return;}
   if(!playerReady[active]){pendingPlay=true;$("playerNote").textContent="Getting the music ready…";return;}
-  $("playerNote").textContent=opening?"Opening song — it starts from the very beginning, intro and all. The energy will build from here.":state.fullMode?"Now playing the whole song.":(isManual()?"Manual DJ: this song started at its best part and will not change by itself. Pull the crossfader, tap Next, or choose from the list below.":"Auto DJ: this song started at its best part. The next one will mix in with no silence.");
-  var p=curP();p.setVolume(Math.round(100*(s.gainTrim||1)));
-  deckLoadedAt[active]=Date.now();
-  var loadedId=null;try{var vd=p.getVideoData&&p.getVideoData();loadedId=vd&&vd.video_id;}catch(e){}
-  if(loadedId===s.yt){p.seekTo(at,true);p.playVideo();} /* wahi gaana: seek, naya load nahi, naya ad nahi */
-  else{p.loadVideoById({videoId:s.yt,startSeconds:at});p.playVideo();}
+  var p=curP(),loadedId=null;
+  try{var vd=p.getVideoData&&p.getVideoData();loadedId=vd&&vd.video_id;}catch(e){}
   state.playing=true;updatePlayUI();
+  if(deckSong[active]===state.current&&deckYt[active]===s.yt&&(loadedId===s.yt||deckClean[active]||deckAdSince[active]||deckWarm[active])){
+    /* wahi gaana deck par hai (warmup/pre-roll): naya load nahi, naya ad nahi */
+    deckExpected[active]=at;
+    if(deckClean[active]&&verifyDeck(active)==="clean"){
+      deckNoteAfter[active]=opening?"Opening song — from the very beginning, intro and all. It plays a good long stretch, and the next song is already loading quietly.":state.fullMode?"Now playing the whole song.":(isManual()?"Manual DJ: this song will not change by itself. Pull the crossfader, tap Next, or choose from the list below.":isLong()?"Playing 2–3 minutes of this song, best part included. The next one mixes in with no silence.":"Playing the best part. The next one mixes in with no silence.");
+      guardSeek(active,at); /* seek par ad aaya to muted rahega */
+      $("playerNote").textContent=deckNoteAfter[active];
+    }else{
+      /* ad abhi muted chal raha hai: awaaz band rakho, clean hote hi
+         adWatchdog cue par le jaakar awaaz khol dega */
+      deckHold[active]=true;deckSeekAt[active]=0;muteDeck(active);
+      try{p.playVideo();}catch(e){}
+      ensureAdPoll();
+      $("playerNote").textContent="YouTube put an ad first — it is muted and finishing now. Your song starts the moment it ends, no ad sound at all.";
+      showTransLabel("AD MUTED — SONG STARTING",true);
+    }
+  }else{
+    $("playerNote").textContent="Loading the song muted first, so any YouTube ad finishes silently — then the music starts.";
+    loadDeck(active,state.current,at,true);
+  }
   setTimeout(planAndPreload,500);
 }
 /* Crossfade into song idx. If the standby deck is already cued+paused at
@@ -6347,26 +6597,38 @@ function transitionTo(idx,plan){
   if(!playerReady[active]||!playerReady[1-active]||!s.yt){state.current=idx;state.fullMode=false;playCurrent(null);return;}
   var cur=state.set[state.current];
   if(!plan)plan=styleFor(s);
+  if(standbyFor===idx&&deckSong[1-active]===idx&&deckYt[1-active]===s.yt&&verifyDeck(1-active)==="ad"){
+    /* next gaane par ad muted chal raha hai: mix abhi nahi, purana
+       gaana bajta rahe, clean hote hi pending mix apne aap hoga */
+    pendingIdx=idx;muteDeck(1-active);
+    try{players[1-active].playVideo();}catch(e){}
+    adNote("YouTube put an ad on the next song — it is muted and finishing in the background. This song keeps playing, then we mix.");
+    ensureAdPoll();return;
+  }
   var from=active,to=1-active,out=players[from],inn=players[to];
   fade.on=true;fade.waited=0;fade.from=from;fade.to=to;fade.idx=idx;fade.dur=plan.ms;fade.pausedAt=0;fade.style=plan.name;fade.u=0;
   deckSong[to]=idx;
-  inn.setVolume(0);
+  muteDeck(to); /* clean verify hue bina awaaz nahi khulegi */
   var desired=incomingStart(s,plan);
-  if(standbyFor===idx&&deckSong[to]===idx&&standbyBad!==idx&&(standbyCued||standbyRolling)){
-    /* Deck B pehle se cue hai. Auto mix me woh silent pre-roll se bilkul
-       sahi jagah par hai — seek nahi, gap nahi. Skip/fast me ya plan badla
-       ho to seedha chorus par seek karo. */
-    if(plan.fast||!standbyRolling||Math.abs(standbyLead-(plan.inLead||0))>0.7)inn.seekTo(desired,true);
+  if(standbyFor===idx&&deckSong[to]===idx&&deckYt[to]===s.yt&&standbyBad!==idx){
+    if(standbyCued||standbyRolling){
+      /* Deck B pehle se cue hai, ad pehle hi muted khatm ho chuka hai */
+      if(plan.fast||!standbyRolling||Math.abs(standbyLead-(plan.inLead||0))>0.7){
+        inn.seekTo(desired,true);
+        if(deckClean[to])deckClean[to]=false; /* seek-ad check: fade gate verify tak rokega */
+        deckLoadedAt[to]=Date.now();
+      }
+    }
+    deckExpected[to]=desired;
     inn.playVideo();
   }else{
-    inn.loadVideoById({videoId:s.yt,startSeconds:desired});inn.playVideo();
+    loadDeck(to,idx,desired,false);
   }
-  standbyFor=-1;standbyCued=false;standbyRolling=false;
-  deckLoadedAt[to]=Date.now()-4000; /* deck pehle se cue tha — ad check turant */
+  standbyFor=-1;standbyCued=false;standbyRolling=false;pendingIdx=-1;
   state.fullMode=false;$("fullBtn").classList.remove("on");
   var xf=$("xfader");if(xf)xf.classList.remove("snap"); /* handle u ke saath tez sarkega */
   var deckB=$("deckB");if(deckB)deckB.classList.add("hot");
-  $("playerNote").textContent=plan.name+" mix — “"+s.title+"” is starting at its best part…";
+  $("playerNote").textContent=plan.name+" mix — “"+s.title+"” is coming in"+(isLong()?", playing 2–3 minutes, best part included…":" at its best part…");
   showTransLabel(plan.name+" MIXING",true);
   renderDeckB();
   var outTrim=cur?(cur.gainTrim||1):1,inTrim=s.gainTrim||1;
@@ -6378,6 +6640,21 @@ function transitionTo(idx,plan){
   var fadeStep=function(){
     if(!fade.on)return;
     if(!state.playing){fade.start+=16;fade.timer=requestAnimationFrame(fadeStep);return;}
+    if(!deckClean[to]){
+      /* incoming verify nahi hua (load/ad): awaaz band, purana gaana
+         full bajta rahe. 6s se zyada lage to mix rok kar pending kar do,
+         clean hote hi apne aap mix hoga. Ad sunai kabhi nahi dega. */
+      muteDeck(to);
+      if(verifyDeck(from)!=="ad")unmuteDeck(from,100*outTrim);
+      fade.start+=16;fade.waited=(fade.waited||0)+16;
+      if(fade.waited>6000){
+        var holdIdx=idx;cancelFade(true);
+        standbyFor=holdIdx;standbyCued=false;standbyRolling=false;pendingIdx=holdIdx;
+        adNote("The next song is still clearing a YouTube ad, muted. This song keeps playing — we mix the moment it is ready.");
+        ensureAdPoll();return;
+      }
+      fade.timer=requestAnimationFrame(fadeStep);return;
+    }
     var u=Math.min(1,(performance.now()-fade.start)/fade.dur);
     if(u>0.25&&u<1&&inn.getPlayerState&&window.YT&&inn.getPlayerState()!==YT.PlayerState.PLAYING&&(fade.waited=(fade.waited||0)+16)<4000){
       fade.start+=16;fade.timer=requestAnimationFrame(fadeStep);return; /* naya deck load ho raha hai, purana bajta rahe */
@@ -6430,29 +6707,30 @@ function transitionTo(idx,plan){
       gB=Math.pow(Math.sin(ang),1.3);
     }
     out.setVolume(Math.round(100*Math.max(0,Math.min(1,gA))*outTrim));
-    inn.setVolume(Math.round(Math.min(100,100*Math.max(0,Math.min(1,gB))*inTrim)));
+    unmuteDeck(to,Math.min(100,100*Math.max(0,Math.min(1,gB))*inTrim));
     /* title tab badlo jab naya gaana asal me zyada sunai dene lage */
     if(!uiSwitched&&gB>=gA){uiSwitched=true;state.current=idx;updateNowUI(s);}
     if(u>=1){
       fade.on=false;fade.u=0;setXfader(0);
       lastTransStyle=plan.name;transSeq++; /* agla tarika isse alag hoga */
       silenceDeck(from,true); /* purana deck pause + volume 0 pakka */
-      deckSong[from]=-1;
-      inn.setVolume(Math.round(100*inTrim));
+      deckSong[from]=-1;deckClean[from]=false;deckHold[to]=false;
+      unmuteDeck(to,100*inTrim);
       active=to;state.current=idx;deckSong[active]=idx;updateNowUI(s);
       var db2=$("deckB");if(db2)db2.classList.remove("hot");
       plannedNext=computeNext();
-      $("playerNote").textContent=isManual()?"Manual DJ: the next song is up to you. Pull the crossfader or tap Next.":"This song started at its best part. The next one will mix in"+(plannedNext>=0?" ("+styleFor(state.set[plannedNext]).name+" transition)":"")+".";
+      $("playerNote").textContent=isManual()?"Manual DJ: the next song is up to you. Pull the crossfader or tap Next.":(isLong()?"Playing 2–3 minutes of this song, best part included. The next one will mix in":"Playing the best part. The next one will mix in")+(plannedNext>=0?" ("+styleFor(state.set[plannedNext]).name+" transition)":"")+".";
       state.playing=true;updatePlayUI();updateTransNext();
       recordHistory(s);setTimeout(planAndPreload,350);
     }else fade.timer=requestAnimationFrame(fadeStep);
   };
   fade.timer=requestAnimationFrame(fadeStep);
 }
-function cancelFade(){
+function cancelFade(keepTo){
   if(fade.timer)cancelAnimationFrame(fade.timer);
   var db=$("deckB");if(db)db.classList.remove("hot");
-  if(fade.on&&fade.to>=0&&fade.to!==active)silenceDeck(fade.to,true);
+  if(fade.on&&fade.to>=0&&fade.to!==active&&!keepTo)silenceDeck(fade.to,true);
+  if(fade.on&&keepTo&&fade.to>=0){muteDeck(fade.to);try{players[fade.to].playVideo();}catch(e){}}
   fade.on=false;fade.u=0;setXfader(0);
 }
 function advance(auto){
@@ -6464,7 +6742,7 @@ function advance(auto){
 function nextSong(auto){advance(auto);}
 function prevSong(){
   var s=state.set[state.current];
-  if(playerReady[active]&&curP().getCurrentTime&&curP().getCurrentTime()>(s.hook+8)){playCurrent(null);return;}
+  if(playerReady[active]&&curP().getCurrentTime&&curP().getCurrentTime()>(segStartFor(s)+12)){playCurrent(null);return;}
   if(state.current>0){transitionTo(state.current-1,fastPlanFor(state.set[state.current-1]));}
   else playCurrent(null);
 }
@@ -6491,8 +6769,8 @@ function scheduleMix(aligned,tNow){
   if(preDelay>0){
     mixTimers.push(setTimeout(function(){
       if(state.current!==curIdx||plannedNext!==nxtIdx||fade.on||!state.playing||isManual())return;
-      if(standbyCued&&!standbyRolling&&playerReady[1-active]){
-        standbyRolling=true;var sp=stdP();sp.setVolume(0);sp.playVideo();
+      if(standbyCued&&deckClean[1-active]&&!standbyRolling&&playerReady[1-active]){
+        standbyRolling=true;var sp=stdP();muteDeck(1-active);sp.playVideo();
       }
     },preDelay));
   }
@@ -6508,21 +6786,23 @@ function startTimer(){
   timer=setInterval(function(){
     if(!playerReady[active]||!curP().getCurrentTime)return;
     var s=state.set[state.current];if(!s)return;
-    adWatchdog(); /* ad aaya to mute + agla gaana, set nahi rukega */
+    /* ad check alag 200ms poll me hai (ensureAdPoll) */
     var t=curP().getCurrentTime()||0;
-    var dur=(curP().getDuration&&curP().getDuration())||s.dur;
+    var dur=s.dur; /* ad ke time getDuration ad ki lambai deta hai — catalogue hi sach hai */
     if(fade.on&&state.current===fade.idx&&players[fade.to]&&players[fade.to].getCurrentTime){
       t=players[fade.to].getCurrentTime()||t; /* title naye gaane ka, time bhi usi ka */
     }
     $("elapsed").textContent=fmt(t);$("total").textContent=fmt(s.dur);
     if(document.activeElement!==$("seek"))$("seek").value=s.dur?(t/s.dur*100):0;
-    /* WATCHDOG: inactive deck hamesha volume 0; title/audio mismatch ho to self-heal */
+    /* WATCHDOG: inactive deck hamesha muted. Standby ad muted bajta
+       rahega taaki khatm ho jaye — use pause karna purani galti thi.
+       Sirf cue ho chuka gaana pause rahega. */
     if(!fade.on&&!manualMix){
       var other=1-active;
-      if(playerReady[other]&&players[other].getVolume&&players[other].getVolume()>0)players[other].setVolume(0);
+      if(playerReady[other])muteDeck(other);
       if(playerReady[other]&&window.YT&&players[other].getPlayerState&&
-         players[other].getPlayerState()===YT.PlayerState.PLAYING&&!standbyRolling){
-        players[other].setVolume(0);players[other].pauseVideo();
+         players[other].getPlayerState()===YT.PlayerState.PLAYING&&standbyCued&&!standbyRolling){
+        muteDeck(other);players[other].pauseVideo();
       }
       if(deckSong[active]>=0&&deckSong[active]!==state.current&&state.playing){
         playCurrent(null);return;
@@ -6531,17 +6811,16 @@ function startTimer(){
     if(state.playing&&!fade.on){
       var nxtSong=plannedNext>=0?state.set[plannedNext]:null;
       var plan=styleFor(nxtSong);
-      var segEnd=state.fullMode?Math.max(s.hookEnd,dur-2):s.hookEnd;
+      var segStart=segStartFor(s);
+      var segEnd=state.fullMode?Math.max(segEndFor(s),dur-2):segEndFor(s);
       var bar=barSeconds(s);
-      /* Mix phrase ke kinare par: trigger = segEnd - overlap, hook se bar
-         gin kar peeche wale bar-boundary par. DROP/CUT (overlap ~0) seedha
-         chorus khatm hone par. Best part beech me nahi katega. */
+      /* Mix phrase ke kinare par. Long mode me gaana 2-3 minute bajega,
+         best mode me pura chorus. Beech me kat kar transition nahi. */
       var trigger=segEnd-plan.overlap;
-      var aligned=s.hook+Math.floor(Math.max(0,trigger-s.hook)/bar)*bar;
+      var aligned=segStart+Math.floor(Math.max(0,trigger-segStart)/bar)*bar;
       if(state.fullMode)aligned=trigger;
-      /* pura chorus pehle: mix-out hook ke 45s se pehle kabhi nahi,
-         aur phrase ke kinare (bar boundary) par hi hoga */
-      var minAligned=s.hook+Math.ceil(45/bar)*bar;
+      var minPlay=isLong()?Math.min(125,Math.max(60,segEnd-segStart-plan.overlap)):45;
+      var minAligned=segStart+Math.ceil(minPlay/bar)*bar;
       if(!state.fullMode&&aligned<minAligned)aligned=Math.min(segEnd,minAligned);
       /* preload bahut pehle: Deck B cue ready rahe, load ka wait na ho */
       if(nxtSong&&t>=aligned-Math.max(12,plan.overlap+6)&&standbyFor!==plannedNext)planAndPreload();
@@ -6552,11 +6831,19 @@ function startTimer(){
           else endOfSet();
         }
       }else if(nxtSong){
-        if(t<aligned&&aligned-t<=1.6)scheduleMix(aligned,t);
+        if(t<aligned&&aligned-t<=1.6&&deckClean[1-active])scheduleMix(aligned,t);
         if(t>=aligned){
-          clearMixSchedule();
-          if(plannedNext>=0||computeNext()>=0)advance(true);
-          else if(t>=segEnd)endOfSet();
+          if(standbyFor===plannedNext&&!deckClean[1-active]&&t<dur-4){
+            /* next gaane par ad muted chal raha hai: ye gaana lamba
+               bajta rahe, ad khatm hote hi mix. Gaana khatm hone lage
+               to aage badho — incoming muted hi rahega, ad nahi sunega. */
+            pendingIdx=plannedNext;
+            if(t>=segEnd&&Date.now()-adNoteAt>6000)adNote("This song is playing a little longer while the next song clears a YouTube ad, muted. No ad sound — the mix happens the moment it is ready.");
+          }else{
+            clearMixSchedule();
+            if(plannedNext>=0||computeNext()>=0)advance(true);
+            else if(t>=segEnd)endOfSet();
+          }
         }
       }else if(t>=segEnd)endOfSet();
     }
@@ -6567,24 +6854,30 @@ $("playBtn").onclick=function(){
   if(state.playing){
     state.playing=false;clearMixSchedule();updatePlayUI();
     players.forEach(function(p,i){if(playerReady[i]&&p.pauseVideo)p.pauseVideo();});
-    if(!fade.on)silenceDeck(1-active,false);
+    muteDeck(1-active);
   }else{
-    state.playing=true;updatePlayUI();
-    if(!fade.on)silenceDeck(1-active,false);
+    state.playing=true;updatePlayUI();ensureAdPoll();
     curP().playVideo();
-    if(fade.on)players[fade.to].playVideo();
+    var curSong=state.set[state.current];
+    if(deckClean[active]&&!deckHold[active]&&curSong)unmuteDeck(active,100*(curSong.gainTrim||1));
+    else muteDeck(active); /* ad/verify baki hai to awaaz band hi rahegi */
+    if(fade.on){muteDeck(fade.to);players[fade.to].playVideo();}
+    else if(standbyFor>=0&&!standbyCued){muteDeck(1-active);try{players[1-active].playVideo();}catch(e){}}
+    if(pendingIdx>=0&&standbyFor===pendingIdx&&deckClean[1-active]&&!fade.on&&!isManual()){
+      var goIdx=pendingIdx;pendingIdx=-1;transitionTo(goIdx,styleFor(state.set[goIdx]));
+    }
   }
 };
 $("nextBtn").onclick=function(){markSkip();nextSong(false);};
 $("prevBtn").onclick=prevSong;
 $("seek").oninput=function(){
   var s=state.set[state.current];if(!s||!playerReady[active]||fade.on)return;
-  clearMixSchedule();silenceDeck(1-active,false);
-  curP().seekTo(s.dur*($("seek").value/100),true);
+  clearMixSchedule();
+  guardSeek(active,s.dur*($("seek").value/100));
 };
 $("fullBtn").onclick=function(){
   state.fullMode=true;$("fullBtn").classList.add("on");
-  if(playerReady[active]&&!fade.on){silenceDeck(1-active,true);deckSong[1-active]=-1;standbyFor=-1;curP().seekTo(0,true);curP().playVideo();state.playing=true;updatePlayUI();updateWaveSegLabel();}
+  if(playerReady[active]&&!fade.on){guardSeek(active,0);state.playing=true;updatePlayUI();updateWaveSegLabel();}
   $("playerNote").textContent="Now playing the whole song from the beginning. The mix will happen after it ends.";
   toast("Full song — from the beginning.");
 };
@@ -6651,7 +6944,7 @@ function renderDeckB(){
   $("deckBMeta").textContent=bpmKey(nxt);
   $("energyB").innerHTML=energyMeterHTML(nxt);
   var plan=styleFor(nxt);
-  $("cueB").textContent="CUE IN "+fmt(incomingStart(nxt,plan))+" · "+plan.name+" MIX";
+  $("cueB").textContent="PLAYS "+fmt(segStartFor(nxt))+" → "+fmt(segEndFor(nxt))+" · "+plan.name+" MIX";
   var db=$("discB");
   if(db){db.style.animationDuration=Math.max(2.2,240/(nxt.bpm||100))+"s";
     db.classList.toggle("paused",!(state.playing&&(fade.on||standbyRolling)));}
@@ -6660,8 +6953,8 @@ function mixOutStart(s){
   if(!s)return 0;
   var nxt=plannedNext>=0?state.set[plannedNext]:null;
   var overlap=nxt?styleFor(nxt).overlap:2;
-  var end=state.fullMode?s.dur:s.hookEnd;
-  return Math.max(s.hook,end-overlap);
+  var end=state.fullMode?s.dur:segEndFor(s);
+  return Math.max(segStartFor(s),end-overlap);
 }
 function updateWaveSegLabel(){
   var el=$("waveSegLabel");if(!el)return;
@@ -6670,10 +6963,10 @@ function updateWaveSegLabel(){
   if(state.fullMode){
     el.innerHTML="Whole song <b>"+fmt(0)+" → "+fmt(s.dur)+"</b> will play"+(nxt?", then the music mixes into “"+esc(nxt.title)+"”":"")+".";
   }else if(isManual()){
-    el.innerHTML="Best part <b>"+fmt(s.hook)+" → "+fmt(s.hookEnd)+"</b> is where it starts · In Manual DJ the whole song plays and you do the mix"+
+    el.innerHTML=(isLong()?"Long stretch <b>"+fmt(segStartFor(s))+" → "+fmt(segEndFor(s))+"</b>":"Best part <b>"+fmt(s.hook)+" → "+fmt(s.hookEnd)+"</b>")+" is where it starts · In Manual DJ the whole song plays and you do the mix"+
       (nxt?" — “"+esc(nxt.title)+"” is ready on Deck B":"")+".";
   }else{
-    el.innerHTML="Best part <b>"+fmt(s.hook)+" → "+fmt(s.hookEnd)+"</b> will play · the mix starts at <b>"+fmt(mixOutStart(s))+"</b>"+
+    el.innerHTML=(isLong()?"This song plays <b>"+fmt(segStartFor(s))+" → "+fmt(segEndFor(s))+"</b> (best part "+fmt(s.hook)+" included)":"Best part <b>"+fmt(s.hook)+" → "+fmt(s.hookEnd)+"</b> will play")+" · the mix starts at <b>"+fmt(mixOutStart(s))+"</b>"+
       (nxt?", then “"+esc(nxt.title)+"” starts":"")+".";
   }
 }
@@ -6717,7 +7010,7 @@ function drawWave(canvas,s,playT,mini){
     var bh=Math.max(3,bars[i]*(h-14));
     var x=i*bw+bw*0.18,y=(h-bh)/2;
     var inHook=t>=s.hook&&t<=s.hookEnd;
-    var inMix=!mini&&t>=mixStart&&t<=(state.fullMode?s.dur:s.hookEnd);
+    var inMix=!mini&&t>=mixStart&&t<=(state.fullMode?s.dur:segEndFor(s));
     var played=playT!=null&&t<=playT;
     if(inMix)ctx.fillStyle=played?"#ffb020":"rgba(255,176,32,.72)";
     else if(inHook)ctx.fillStyle=played?"#ff8fb3":"rgba(255,143,179,.5)";
@@ -6729,7 +7022,7 @@ function drawWave(canvas,s,playT,mini){
   }
   if(!mini){
     /* cue markers */
-    [[s.hook,"#ff8fb3","CUE IN"],[state.fullMode?s.dur:s.hookEnd,"#ffb020","MIX OUT"]].forEach(function(m){
+    [[segStartFor(s),"#ff8fb3","PLAYS"],[state.fullMode?s.dur:segEndFor(s),"#ffb020","MIX OUT"]].forEach(function(m){
       var x=m[0]/s.dur*w;
       ctx.fillStyle=m[1];ctx.fillRect(x-1,4,2,h-8);
       ctx.font="800 10px Manrope,system-ui,sans-serif";
@@ -6780,9 +7073,9 @@ function setXfader(u){
     var s=state.set[state.current];if(!s||fade.on)return;
     var t=Math.max(0,Math.min(s.dur,frac*s.dur));
     if(playerReady[active]){
-      clearMixSchedule();silenceDeck(1-active,false);
-      curP().seekTo(t,true);
-      if(!state.playing){curP().playVideo();state.playing=true;updatePlayUI();}
+      clearMixSchedule();
+      guardSeek(active,t);
+      if(!state.playing){state.playing=true;updatePlayUI();}
     }
     $("elapsed").textContent=fmt(t);
     drawWaveforms();
@@ -6810,21 +7103,24 @@ function setXfader(u){
   function manualVolumes(u){
     var cur=state.set[state.current],nxt=plannedNext>=0?state.set[plannedNext]:null;
     var ang=u*Math.PI/2;
-    if(playerReady[active])players[active].setVolume(Math.round(100*Math.cos(ang)*((cur&&cur.gainTrim)||1)));
-    if(playerReady[1-active])players[1-active].setVolume(Math.round(Math.min(100,100*Math.sin(ang)*((nxt&&nxt.gainTrim)||1))));
+    if(playerReady[active]&&deckClean[active]&&!deckHold[active])unmuteDeck(active,100*Math.cos(ang)*((cur&&cur.gainTrim)||1));
+    if(playerReady[1-active]){
+      if(deckClean[1-active])unmuteDeck(1-active,Math.min(100,100*Math.sin(ang)*((nxt&&nxt.gainTrim)||1)));
+      else muteDeck(1-active); /* ad/verify baki: B ki awaaz band */
+    }
   }
   function manualStart(){
     if(plannedNext<0||!playerReady[1-active])return false;
     var nxt=state.set[plannedNext];if(!nxt||!nxt.yt)return false;
     manualMix=true;standbyRolling=true;
     var inn=players[1-active];
-    if(standbyFor===plannedNext&&deckSong[1-active]===plannedNext){
-      inn.setVolume(0);inn.playVideo();
+    if(standbyFor===plannedNext&&deckSong[1-active]===plannedNext&&deckYt[1-active]===nxt.yt){
+      muteDeck(1-active);inn.playVideo();
+      if(!deckClean[1-active])adNote("The next song is still clearing a YouTube ad, muted. Keep this song playing — Deck B will open the moment it is ready.");
     }else{
-      standbyFor=plannedNext;deckSong[1-active]=plannedNext;
-      inn.setVolume(0);
-      inn.loadVideoById({videoId:nxt.yt,startSeconds:incomingStart(nxt,styleFor(nxt))});
-      inn.playVideo();
+      standbyFor=plannedNext;standbyCued=false;
+      deckCueAt[1-active]=incomingStart(nxt,styleFor(nxt));
+      loadDeck(1-active,plannedNext,deckCueAt[1-active],false);
     }
     showTransLabel("You are mixing → "+nxt.title);
     return true;
@@ -6832,19 +7128,28 @@ function setXfader(u){
   function manualFinish(u){
     var nxtIdx=plannedNext,nxt=nxtIdx>=0?state.set[nxtIdx]:null;
     manualMix=false;standbyRolling=false;
-    if(u>0.5&&nxt){
+    if(u>0.5&&nxt&&!deckClean[1-active]){
+      /* B par ad/verify baki hai: mix pura mat karo, purana gaana wapas */
+      var cur0=state.set[state.current];
+      if(playerReady[active]&&cur0)unmuteDeck(active,100*(cur0.gainTrim||1));
+      muteDeck(1-active);standbyRolling=false;setXfader(0);
+      pendingIdx=nxtIdx;
+      adNote("Deck B is still clearing a YouTube ad, muted — this song keeps playing. Pull the crossfader again in a moment.");
+      updateTransNext();
+    }else if(u>0.5&&nxt){
       var from=active;active=1-active;state.current=nxtIdx;
-      silenceDeck(from,true);deckSong[from]=-1;deckSong[active]=nxtIdx;
-      standbyFor=-1;standbyCued=false;state.fullMode=false;$("fullBtn").classList.remove("on");
-      players[active].setVolume(Math.round(100*(nxt.gainTrim||1)));lastTransStyle="";transSeq++;
+      silenceDeck(from,true);deckSong[from]=-1;deckClean[from]=false;deckSong[active]=nxtIdx;deckHold[active]=false;
+      standbyFor=-1;standbyCued=false;pendingIdx=-1;state.fullMode=false;$("fullBtn").classList.remove("on");
+      unmuteDeck(active,100*(nxt.gainTrim||1));lastTransStyle="";transSeq++;
       setXfader(0);state.playing=true;updatePlayUI();
       updateNowUI(nxt);plannedNext=computeNext();updateTransNext();recordHistory(nxt);
       $("playerNote").textContent="Manual DJ: nice mix — “"+nxt.title+"” is playing now. The next one is also up to you.";
       setTimeout(planAndPreload,350);
     }else{
-      silenceDeck(1-active,true);deckSong[1-active]=-1;standbyFor=-1;standbyCued=false;
+      /* B ko band mat karo: woh muted ad khatm karke cue ho jayega */
+      muteDeck(1-active);standbyRolling=false;
       var cur=state.set[state.current];
-      if(playerReady[active]&&cur)players[active].setVolume(Math.round(100*(cur.gainTrim||1)));
+      if(playerReady[active]&&cur&&deckClean[active]&&!deckHold[active])unmuteDeck(active,100*(cur.gainTrim||1));
       setXfader(0);updateTransNext();setTimeout(planAndPreload,350);
     }
   }
@@ -6867,6 +7172,14 @@ function setXfader(u){
     dragging=false;xf.classList.add("snap");
     if(manualMix)manualFinish(0);else setXfader(0);
   });
+})();
+/* song length toggle */
+(function(){
+  var row=$("lenRow");if(!row)return;
+  row.querySelectorAll("[data-len]").forEach(function(b){
+    b.onclick=function(){setPlayLen(b.getAttribute("data-len"));};
+  });
+  renderLenUI();
 })();
 /* player mode toggle */
 (function(){
@@ -6891,7 +7204,8 @@ $("overlay").addEventListener("click",function(e){if(e.target===$("overlay"))clo
 function stopAudio(){
   clearMixSchedule();cancelFade();
   players.forEach(function(p,i){silenceDeck(i,true);});
-  deckSong=[-1,-1];standbyFor=-1;standbyCued=false;standbyRolling=false;manualMix=false;setXfader(0);
+  deckSong=[-1,-1];deckClean=[false,false];deckHold=[false,false];deckWarm=[false,false];deckAdSince=[0,0];
+  standbyFor=-1;standbyCued=false;standbyRolling=false;manualMix=false;pendingIdx=-1;warmupPending=false;setXfader(0);
   state.playing=false;updatePlayUI();clearInterval(timer);
 }
 function saveSetFlow(){
@@ -7001,8 +7315,9 @@ $("savedBox").addEventListener("click",function(e){
 function openList(i){
   var list=LISTS[i],songs=listSongs(list);
   state.currentList={name:list[0],songs:songs};
+  if(!state.playing){state.set=songs.slice();state.current=0;warmUpSet();} /* play se pehle muted pre-roll */
   $("listTitle").textContent=list[0];
-  $("listIntro").innerHTML=esc(list[1])+" <b>"+songs.length+" songs</b>. Every song starts at its best part, and you only hear the music.";
+  $("listIntro").innerHTML=esc(list[1])+" <b>"+songs.length+" songs</b>. "+(isLong()?"Every song plays 2–3 minutes, best part included":"Every song starts at its best part")+", and you only hear the music. The first songs are already loading quietly, so any YouTube ad finishes muted.";
   $("listSongs").innerHTML=songs.map(function(s,j){
     return '<div class="songrow"><span class="idx">'+(j+1)+'</span><div class="meta"><div class="stitle">'+esc(s.title)+'</div><div class="sartist">'+esc(s.artist)+yearTxt(s)+'</div></div><span class="dur"><small>'+bpmKey(s)+'</small></span></div>';
   }).join("");
